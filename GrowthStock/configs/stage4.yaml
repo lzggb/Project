@@ -95,7 +95,13 @@ health_synthesis:
     liquidity:   0.15
     tail_risk:   0.20
     technical:   0.10
-  warning_discount: 0.05                   # each warning subtracts 5% from health score
+  # S4.P0.5.3 — reduced from 0.05 to 0.03 (2026-07-09).
+  # Plan 4 (regime-aware WC red lines) introduced additional warning
+  # categories (nonbull deterioration + expansion). Some names now receive
+  # 2-3 warnings simultaneously, dragging their health -10-15%. Reducing
+  # to 0.03 keeps a real signal (n=3 warnings → -9%) but prevents
+  # cascading collateral damage on the base composite ranking.
+  warning_discount: 0.03                   # each warning subtracts 3% from health score
 
 # Decision 4B — α weights
 composite:
