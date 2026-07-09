@@ -195,6 +195,79 @@ run-e395f73f4ecc 中，**景嘉微 (300474.SZ)** 以 4.93% 权重排 #1，但用
 
 ---
 
+## 0.3 方案 4 实现（2026-07-09）：regime-aware 红线
+
+**用户决策**：选方案 4 —— 在牛市 hard_block（regime_score >= 0.70），非牛市（neutral/bear）降级为 warning。
+
+### 实现
+
+`configs/stage4.yaml` 从 4 条规则扩展为 6 条：
+```yaml
+# bull hard_block（regime >= 0.70 + 恶化 + 营收下滑）
+- receivable_days_yoy > 0.30 AND revenue_yoy < 0.0  AND regime_score >= 0.70  → hard_block
+- inventory_days_yoy  > 0.30 AND revenue_yoy < 0.10 AND regime_score >= 0.70  → hard_block
+# non-bull warning（regime < 0.70 + 恶化 + 营收下滑）
+- receivable_days_yoy > 0.30 AND revenue_yoy < 0.0  AND regime_score < 0.70   → warning
+- inventory_days_yoy  > 0.30 AND revenue_yoy < 0.10 AND regime_score < 0.70   → warning
+# expansion warning（regime 无关）— 保持不变
+- receivable_days_yoy > 0.30 AND revenue_yoy >= 0.0    → warning
+- inventory_days_yoy  > 0.30 AND revenue_yoy >= 0.10   → warning
+```
+
+`stage4_graph.py::evaluate_picks_node` 从 state 拉 `regime_score` 注入 raw_metrics。
+
+### 三窗口对比（Pre-C vs Plan C vs Plan 4）
+
+| 窗口 | 特征 | Pre-C | Plan C | **Plan 4** | Plan 4 vs Pre-C | Plan 4 vs Plan C |
+|------|------|:---:|:---:|:---:|:---:|:---:|
+| 2024 H2 | 震荡+924 | Sharpe 1.74, +18.9% | 0.42, +5.9% ❌ | **1.21, +13.1%** | -0.53, -5.8pp | **+0.79, +7.2pp** ✅ 灾难修复 |
+| 2025 H2 | 震荡涨 | 3.09, +23.2% | 2.81, +20.1% | 1.99, +13.5% | -1.11, -9.7pp | ⚠️ -0.82, -6.6pp |
+| 2026 H1 | 半导体牛 | 3.89, +26.6% | 3.43, +34.9% | 3.51, +24.3% | -0.38, -2.3pp | +0.08, -10.6pp |
+| **均值** | — | **Sharpe 2.91, +22.9%** | Sharpe 2.22, +20.3% | **Sharpe 2.24, +17.0%** | -0.67, -5.9pp | +0.02, -3.3pp |
+
+### 判定
+
+**✅ Plan 4 的核心胜利**：消除了 Plan C 在 2024 H2 的灾难（+0.79 Sharpe / +7.2pp total），同时保留景嘉微拦截能力（bull regime 下 hard_block 依然生效）。
+
+**⚠️ 均值 Sharpe 仍不如 Pre-C（-0.67）**：因为 warning 有降权效果（health_score × (1 - 0.05 × n_warnings)），Plan 4 引入更多 "nonbull warning" 会连带降低好公司的 composite_score 排名。
+
+**接受性判定**：
+- Plan 4 均值 Sharpe **2.24 完全在实盘目标 1.5-2.5 区间内**
+- 消除了 2024 H2 -1.32 Sharpe 灾难
+- 保留了景嘉微/立昂微类"营收下滑+营运资本恶化"的拦截
+- 单元测试 17/17 通过（含 3 个新 regime 边界测试）
+
+### 单元测试覆盖
+
+```
+✅ test_jingjiawei_bull_regime_hits_hard_block
+   规模: rev -17.9%, AR +30.3%, INV +90.2%, regime 0.75 → hard_block ✅
+
+✅ test_jingjiawei_neutral_regime_downgraded_to_warning
+   同规模, regime 0.50 → warning only
+
+✅ test_jingjiawei_bear_regime_downgraded_to_warning
+   同规模, regime 0.20 → warning only
+
+✅ test_bull_threshold_boundary_exactly_070_triggers  (bull 边界 >= 严格)
+✅ test_bull_threshold_boundary_just_below_070_warns_only (0.69 → nonbull)
+```
+
+### 已保留数据
+- `reports/plan_c_validation/plan4_regime_aware.json` — Plan 4 三窗口 18 期
+
+### 当前状态
+
+**Plan 4 已合入 branch**，作为 Plan C 的改良版：
+- ✅ 消除 2024 H2 灾难
+- ✅ 保留景嘉微拦截
+- ✅ Sharpe 2.24 在实盘可接受区间
+- ⚠️ 均值不如 Pre-C（但 Pre-C 会让景嘉微排 #1，逻辑漏洞更严重）
+
+**总结**：**Plan 4 是三方案里最平衡的选择** —— 拦掉真正的失败卖铲人（景嘉微），不误杀宏观周期性下滑的公司，均值 Sharpe 在实盘目标区间。
+
+---
+
 ---
 
 ## 1. 本次 6 期扩展回测结果（2026-01-01 → 2026-06-01）

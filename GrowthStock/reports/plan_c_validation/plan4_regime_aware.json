@@ -1,0 +1,161 @@
+[
+  {
+    "start_date": "2024-07-01",
+    "end_date": "2024-12-01",
+    "total_return": 0.1309565468463838,
+    "annual_return": 0.3594092278407883,
+    "annual_vol": 0.2752638559751155,
+    "sharpe": 1.2148679144280814,
+    "max_drawdown": 0.09806439127923569,
+    "hit_rate": 0.8333333333333334,
+    "avg_turnover": 0.27231223550351946,
+    "rebalance_count": 6,
+    "benchmark_return": 0.12603673596226628,
+    "per_period": [
+      {
+        "rebalance_date": "2024-07-01",
+        "period_return": 0.03916034527727974,
+        "turnover": 0.3,
+        "n_holdings": 8
+      },
+      {
+        "rebalance_date": "2024-07-31",
+        "period_return": -0.039027180761174285,
+        "turnover": 0.27518285772514806,
+        "n_holdings": 9
+      },
+      {
+        "rebalance_date": "2024-08-30",
+        "period_return": 0.03859474689137543,
+        "turnover": 0.22885395567449435,
+        "n_holdings": 16
+      },
+      {
+        "rebalance_date": "2024-09-29",
+        "period_return": 0.04582670814584655,
+        "turnover": 0.2568176152874069,
+        "n_holdings": 13
+      },
+      {
+        "rebalance_date": "2024-10-29",
+        "period_return": 0.03196436329268404,
+        "turnover": 0.3406292053668663,
+        "n_holdings": 16
+      },
+      {
+        "rebalance_date": "2024-11-28",
+        "period_return": 0.010372923132332845,
+        "turnover": 0.23238977896720117,
+        "n_holdings": 20
+      }
+    ],
+    "label": "2024_H2",
+    "status": "ok"
+  },
+  {
+    "start_date": "2025-07-01",
+    "end_date": "2025-12-01",
+    "total_return": 0.13495901723244197,
+    "annual_return": 0.3672042038210128,
+    "annual_vol": 0.17225832210709577,
+    "sharpe": 1.9865757291057509,
+    "max_drawdown": 0.09012718458670255,
+    "hit_rate": 0.6666666666666666,
+    "avg_turnover": 0.2894974157315521,
+    "rebalance_count": 6,
+    "benchmark_return": 0.1607302287025587,
+    "per_period": [
+      {
+        "rebalance_date": "2025-07-01",
+        "period_return": 0.014571543131734144,
+        "turnover": 0.30000000000000004,
+        "n_holdings": 16
+      },
+      {
+        "rebalance_date": "2025-07-31",
+        "period_return": 0.0897246023619207,
+        "turnover": 0.24323256559799888,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2025-08-30",
+        "period_return": 0.05015155776540925,
+        "turnover": 0.19265943091269183,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2025-09-29",
+        "period_return": -0.023012762839498824,
+        "turnover": 0.24992161881263913,
+        "n_holdings": 18
+      },
+      {
+        "rebalance_date": "2025-10-29",
+        "period_return": -0.007851736703290424,
+        "turnover": 0.39286494287462037,
+        "n_holdings": 16
+      },
+      {
+        "rebalance_date": "2025-11-28",
+        "period_return": 0.008470732871153963,
+        "turnover": 0.3583059361913621,
+        "n_holdings": 19
+      }
+    ],
+    "label": "2025_H2",
+    "status": "ok"
+  },
+  {
+    "start_date": "2026-01-01",
+    "end_date": "2026-06-01",
+    "total_return": 0.2430377907837482,
+    "annual_return": 0.8147002959893448,
+    "annual_vol": 0.22504073379483375,
+    "sharpe": 3.5091437854986682,
+    "max_drawdown": 0.09139846209252549,
+    "hit_rate": 0.6666666666666666,
+    "avg_turnover": 0.35318179185582393,
+    "rebalance_count": 6,
+    "benchmark_return": 0.026818384508060067,
+    "per_period": [
+      {
+        "rebalance_date": "2026-01-01",
+        "period_return": 0.06889962346099687,
+        "turnover": 0.3,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-01-31",
+        "period_return": 0.027971765603607812,
+        "turnover": 0.37892201625999117,
+        "n_holdings": 19
+      },
+      {
+        "rebalance_date": "2026-03-02",
+        "period_return": -0.05198374284891827,
+        "turnover": 0.3505238619883613,
+        "n_holdings": 19
+      },
+      {
+        "rebalance_date": "2026-04-01",
+        "period_return": 0.11139652668026923,
+        "turnover": 0.34548096300784714,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-05-01",
+        "period_return": 0.07369616418034863,
+        "turnover": 0.3432861196284097,
+        "n_holdings": 18
+      },
+      {
+        "rebalance_date": "2026-05-31",
+        "period_return": 0.0,
+        "turnover": 0.40087779025033393,
+        "n_holdings": 20
+      }
+    ],
+    "label": "2026_H1",
+    "status": "ok"
+  }
+]

@@ -51,21 +51,32 @@ red_lines:
     severity: warning
     reason: 关联交易占比偏高
 
-  # S4.P0.5 — 营运资本 YoY 上下文感知红线（方案 C）
-  # 目的: 抓失败的"卖铲人"叙事（营收下滑 + 应收/存货恶化）
-  # 不误杀真扩张卖铲人（营收增长期间账期或库存拉长视为主动动作）
+  # S4.P0.5 — 营运资本 YoY 上下文感知红线（方案 4: regime-aware）
+  # 目的: 抓失败的"卖铲人"叙事（营收下滑 + 营运资本恶化）
+  # 关键: 只在牛市 hard_block（regime_score >= 0.70），非牛市降为 warning
+  #       因为熊/震荡期营收下滑常是宏观现象（不能区分公司 vs 行业）
   #
-  # 硬否决: 恶化 + 营收下滑 = 下游需求叙事被证伪
-  - id: receivable_days_deteriorate_with_revenue_decline
-    rule: receivable_days_yoy > 0.30 AND revenue_yoy < 0.0
+  # ═══ 硬否决: 恶化 + 营收下滑 + 牛市 = 公司特有失败 ═══
+  - id: receivable_days_deteriorate_bull
+    rule: receivable_days_yoy > 0.30 AND revenue_yoy < 0.0 AND regime_score >= 0.70
     severity: hard_block
-    reason: 应收周转天数同比恶化 >30% 且营收下滑，回款质量崩坏
-  - id: inventory_days_deteriorate_with_revenue_stall
-    rule: inventory_days_yoy > 0.30 AND revenue_yoy < 0.10
+    reason: 应收周转天数同比恶化 >30% 且营收下滑（牛市中的个体崩坏）
+  - id: inventory_days_deteriorate_bull
+    rule: inventory_days_yoy > 0.30 AND revenue_yoy < 0.10 AND regime_score >= 0.70
     severity: hard_block
-    reason: 存货周转天数同比恶化 >30% 且营收几乎无增长，产品滞销
+    reason: 存货周转天数同比恶化 >30% 且营收几乎无增长（牛市中的个体滞销）
   #
-  # Warning: 恶化 + 营收增长 = 可能是扩张性动作，仅标记不拦
+  # ═══ Warning: 恶化 + 营收下滑 + 非牛市 = 可能是宏观周期性 ═══
+  - id: receivable_days_deteriorate_nonbull
+    rule: receivable_days_yoy > 0.30 AND revenue_yoy < 0.0 AND regime_score < 0.70
+    severity: warning
+    reason: 应收周转天数同比恶化 >30% 且营收下滑（非牛市，可能宏观周期性）
+  - id: inventory_days_deteriorate_nonbull
+    rule: inventory_days_yoy > 0.30 AND revenue_yoy < 0.10 AND regime_score < 0.70
+    severity: warning
+    reason: 存货周转天数同比恶化 >30% 且营收几乎无增长（非牛市，可能宏观周期性）
+  #
+  # ═══ Warning: 恶化 + 营收增长 = 扩张性动作（regime 无关） ═══
   - id: receivable_days_deteriorate_expansion
     rule: receivable_days_yoy > 0.30 AND revenue_yoy >= 0.0
     severity: warning

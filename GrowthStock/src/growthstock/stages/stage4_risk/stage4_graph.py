@@ -132,6 +132,13 @@ async def evaluate_picks_node(state: _Stage4State) -> dict:
   rules = compile_rules()
   picks: list[FinalPick] = []
 
+  # S4.P0.5.2 — Regime-aware red lines (方案 4). Working-capital
+  # deterioration in a BULL regime is idiosyncratic (company-specific
+  # failure); in NEUTRAL/BEAR it can be macro-driven (whole market has
+  # revenue_yoy < 0). We inject regime_score into raw_metrics so red
+  # line rules can gate hard_block on `regime_score >= 0.70`.
+  regime_score = float(state.get("regime_score", 0.5) or 0.5)
+
   # Dedup by ts_code — same company may appear under multiple industries
   seen: set[str] = set()
   for u in ups:
@@ -143,7 +150,7 @@ async def evaluate_picks_node(state: _Stage4State) -> dict:
       continue
 
     dims: dict[str, DimensionScore] = {}
-    raw_metrics: dict = {}
+    raw_metrics: dict = {"regime_score": regime_score}
     for name, fn in DIMENSION_REGISTRY.items():
       ds, raw = fn(bundle)
       dims[name] = ds
