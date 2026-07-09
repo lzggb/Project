@@ -1,0 +1,238 @@
+# Stage 4: Risk health screening + portfolio optimization
+
+# Decision 2C — configurable per-rule red lines
+red_lines:
+  - id: goodwill_high
+    rule: goodwill_to_equity > 0.5
+    severity: hard_block
+    reason: 商誉爆雷风险
+  - id: pledge_high
+    rule: pledge_ratio > 0.7
+    severity: hard_block
+    reason: 大股东高质押
+  - id: audit_qualified
+    rule: audit_opinion == '保留意见'
+    severity: hard_block
+    reason: 审计带保留意见
+  - id: audit_adverse
+    rule: audit_opinion == '否定意见'
+    severity: hard_block
+    reason: 审计否定意见
+  - id: audit_disclaimer
+    rule: audit_opinion == '无法表示意见'
+    severity: hard_block
+    reason: 审计无法表示意见
+  - id: adv_low
+    rule: adv_20d < 50000000
+    severity: hard_block
+    reason: 流动性不足 (日均成交 < 5000 万)
+  - id: z_danger
+    rule: z_score < 1.81
+    severity: hard_block
+    reason: Altman-Z 财务困境区
+  - id: f_low
+    rule: f_score < 4
+    severity: warning
+    reason: Piotroski 基本面质量差
+  - id: ocf_unhealthy
+    rule: ocf_to_ni < 0.3
+    severity: warning
+    reason: 经营现金流与利润背离
+  - id: pe_overvalued
+    rule: pe_percentile_5y > 0.9
+    severity: warning
+    reason: PE 估值历史 90% 分位之上
+  - id: debt_high
+    rule: debt_to_assets > 0.7
+    severity: warning
+    reason: 资产负债率 > 70%
+  - id: related_tx_high
+    rule: related_party_tx_ratio > 0.3
+    severity: warning
+    reason: 关联交易占比偏高
+
+  # S4.P0.5 — 营运资本 YoY 上下文感知红线（方案 C）
+  # 目的: 抓失败的"卖铲人"叙事（营收下滑 + 应收/存货恶化）
+  # 不误杀真扩张卖铲人（营收增长期间账期或库存拉长视为主动动作）
+  #
+  # 硬否决: 恶化 + 营收下滑 = 下游需求叙事被证伪
+  - id: receivable_days_deteriorate_with_revenue_decline
+    rule: receivable_days_yoy > 0.30 AND revenue_yoy < 0.0
+    severity: hard_block
+    reason: 应收周转天数同比恶化 >30% 且营收下滑，回款质量崩坏
+  - id: inventory_days_deteriorate_with_revenue_stall
+    rule: inventory_days_yoy > 0.30 AND revenue_yoy < 0.10
+    severity: hard_block
+    reason: 存货周转天数同比恶化 >30% 且营收几乎无增长，产品滞销
+  #
+  # Warning: 恶化 + 营收增长 = 可能是扩张性动作，仅标记不拦
+  - id: receivable_days_deteriorate_expansion
+    rule: receivable_days_yoy > 0.30 AND revenue_yoy >= 0.0
+    severity: warning
+    reason: 应收周转天数同比恶化 >30%（营收在增长，或为放宽账期换订单）
+  - id: inventory_days_deteriorate_expansion
+    rule: inventory_days_yoy > 0.30 AND revenue_yoy >= 0.10
+    severity: warning
+    reason: 存货周转天数同比恶化 >30%（营收增长期，或为下游备货）
+
+# Decision 1B — geometric mean for short-board sensitivity
+health_synthesis:
+  method: geometric_mean
+  weights:
+    financial:   0.30
+    valuation:   0.25
+    liquidity:   0.15
+    tail_risk:   0.20
+    technical:   0.10
+  warning_discount: 0.05                   # each warning subtracts 5% from health score
+
+# Decision 4B — α weights
+composite:
+  stage3_weight: 0.6
+  health_weight: 0.4
+  # S4.P0.4 — rotation opportunity nudge. composite gets `rot_w × 100 × rotation_score`
+  # added on top of the existing stage3/health blend. Kept small so it can flip
+  # near-ties (laggard catch-up) but never override fundamentals.
+  rotation_weight: 0.10
+  # S4.P0.4.2 — Scale rotation_weight by market regime.
+  # Bull continuation: laggard catch-up actually works; full weight.
+  # Neutral/range:     reduce weight to avoid chasing nothing.
+  # Bear continuation: rotation logic breaks; quarter weight.
+  rotation_regime_scaling:
+    bull_threshold:    0.70
+    bear_threshold:    0.30
+    bull_multiplier:   1.00
+    neutral_multiplier: 0.50
+    bear_multiplier:   0.20
+  # Halve the rotation bonus when a high-rotation pick has weak health.
+  # Avoids over-allocating into fragile catch-up candidates.
+  health_rotation_gate:
+    min_health_for_full_bonus: 60.0
+    weak_health_multiplier:    0.50
+  # S4.P0.4.3 — stage3-quality gate. rotation bonus tilts toward picks at
+  # or above median stage3 score. Originally floored at 0.25 which proved
+  # too aggressive in 2024H2 backtest — quality-reversal regimes punished
+  # over-strict filtering. Softer floor (0.60) keeps the bias toward
+  # higher-quality picks without zeroing out mid-quality catch-up trades.
+  stage3_quality_gate:
+    weak_quality_floor: 0.60        # ratio < 0.90 → bonus×0.60
+    mid_quality_floor:  0.80        # ratio 0.90-1.00 → 0.80→1.00 linear
+  # S4.P0.4.5 — relative-percentile gate. Absolute rotation_score=0.65 in
+  # a period whose cohort medians 0.10 is genuinely strong; the same 0.65
+  # in a period medians 0.70 is just noise. The gate damps rotation bonus
+  # when a pick's percentile rank is low even though its raw score crosses
+  # the absolute threshold.
+  rotation_relative_gate:
+    min_percentile: 0.60            # below 60th percentile → progressive damp
+    min_multiplier: 0.40            # floor when percentile near 0
+  # S4.P0.4.6 — trend continuation bonus. Mirrors rotation but rewards
+  # SECTOR LEADERS continuing to run when fundamentals back the trend.
+  # Without this, the system always tilts to laggards in hot sectors,
+  # which 2024H2 showed underperforms (Δ +0.46% laggard vs +6.6% leader).
+  continuation_weight: 0.07         # max bonus = rotation_weight × 0.7
+  trend_continuation:
+    sector_heat_min:    0.60        # only fire when sector is actually moving
+    momentum_lead_min:  0.10        # candidate 60d return ≥ sector_median + 10pp
+    stage3_min_ratio:   1.00        # candidate must be at/above median stage3
+    rotation_max:       0.45        # don't double-count with rotation_bonus
+  # S4.P0.4.7 — continuation MUST disable in bear regime. 2-year backtest
+  # found continuation cohort lost 18% fwd-60d in 2023 (leaders rolled over).
+  # Default zeroes the bonus below bear_threshold so leaders rolling over
+  # don't get extra weight handed to them.
+  continuation_regime_scaling:
+    bull_threshold:    0.70
+    bear_threshold:    0.40        # higher than rotation's 0.30
+    bull_multiplier:   1.00
+    neutral_multiplier: 0.30       # also conservative in neutral
+    bear_multiplier:   0.00        # hard off in bear
+
+# S4.P0.4 — Sector rotation opportunity (laggard catch-up signal)
+# Flags candidates where same-sector leaders have already run up, but a name
+# with comparable fundamentals hasn't moved yet and is still cheap. Requires
+# ≥ min_peers candidates in the same downstream_industry to compute robust
+# medians; sectors with too few picks produce rotation_score = 0 (neutral).
+rotation_opportunity:
+  enabled: true
+  min_peers: 3                              # below → rotation_score = 0
+  momentum_lookback_days: 60                # 60d relative momentum is the workhorse
+  weights_sub:
+    momentum_gap:           0.30            # lagging vs sector median = good
+    relative_pe_discount:   0.25            # cheap vs sector median = good
+    fundamentals_parity:    0.25            # but ONLY if fundamentals ≈ median
+    sector_heat:            0.20            # sector itself must be heating up
+
+# Decision 5C — 252 trading days window
+market_risk:
+  window_days: 252
+  benchmark_ts_code: 000300.SH             # 沪深300
+  risk_free_annual: 0.025
+
+# Decision 6B — LLM thesis for Top 30 only
+llm_thesis:
+  enabled: true
+  top_n: 30
+  model: claude-sonnet-4-6
+  max_concurrent: 6
+
+# Decision 3D — all three optimization methods
+portfolio:
+  methods: [equal, risk_parity, black_litterman]
+  default_method: black_litterman
+  size: 20                                 # Decision 8C
+  max_position: 0.15                       # Decision 7B
+  min_position: 0.02
+  max_industry_weight: 0.30                # Decision 9B
+  black_litterman:
+    tau: 0.05                              # uncertainty scaling
+    view_confidence: 0.5                   # 0-1, blends with prior
+    risk_aversion: 2.5
+
+# Decision 10C — hybrid valuation source
+valuation:
+  use_tushare: true                        # PE/PB/PS history
+  use_dcf_fallback: true                   # internal DCF when sparse data
+  history_years: 5
+
+output:
+  top_n_final: 20
+  include_full_diagnostics: true
+
+# S4.P0.1 — Black-Litterman multi-source view fusion
+# REVERTED to composite-only after the 12-month backtest showed multi-source
+# fusion dropped Sharpe 3.53 → 1.70 and α 68% → 19%. composite_score already
+# absorbs 4 Stage 3 factors + qualitative_moat + health, so re-injecting
+# growth_score/multi_theme/qual/elasticity caused double-counting + noise.
+# Plumbing kept in place (portfolio_optimizer reads these weights) — enable
+# selectively after we have IC data to choose which sub-signal genuinely
+# adds value.
+bl_views:
+  composite_weight: 1.0
+  growth_weight: 0.0
+  multi_theme_weight: 0.0
+  qualitative_weight: 0.0
+  elasticity_weight: 0.0
+
+# S4.P0.2 — Adaptive cash buffer (dynamic equity exposure)
+cash_buffer:
+  enabled: true
+  floor: 0.60                 # 60% floor (production-tested level)
+  base_exposure: 1.0          # neutral / fully invested
+  health_threshold: 50.0      # avg health_score below this triggers reduction
+  vol_threshold: 0.40         # portfolio vol above this triggers reduction
+  # S4.P0.4.8 — Regime macro override (calibrated 2026-06).
+  # 2-year backtest with aggressive caps (0.40/0.75) burnt 2024H2 rally
+  # without compensating for 2023 stage3-alpha reversal — the alpha
+  # reversal is a market-style problem the cap cannot fully fix. Caps
+  # are now light to provide some bear-tail protection without breaking
+  # bull-period upside. Combine with `continuation_regime_scaling`
+  # (which DOES disable continuation in bear) for fuller protection.
+  regime_bear_threshold:    0.25     # below → bear cap applies
+  regime_neutral_threshold: 0.45     # below → neutral cap applies
+  regime_max_bear:          0.80     # bear cap: max 80% equity (light)
+  regime_max_neutral:       0.95     # neutral cap: max 95% equity (light)
+  # S4.P0.4.9 — Per-pick drawdown brake. Reacts to the strategy's own
+  # realised loss path, independent of macro regime. When avg recent DD
+  # ≤ -10%, cap exposure at 60% regardless of other signals. Catches
+  # the 2023 multi-month losing streaks that regime detection missed.
+  drawdown_brake_threshold: -0.10
+  drawdown_brake_cap:        0.60

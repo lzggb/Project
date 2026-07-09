@@ -86,6 +86,17 @@ class RiskBundle:
   quarterly_net_income: list[tuple[date, float]] = field(default_factory=list)
   quarterly_revenue: list[tuple[date, float]] = field(default_factory=list)
 
+  # S4.P0.5 — working-capital YoY signals for context-aware red lines.
+  # Compare latest disclosed period against same period one year prior:
+  #   receivable_days = AR / (revenue / days_in_period)
+  #   inventory_days  = INV / (oper_cost / days_in_period)   [COGS-based]
+  #   yoy = (current - prior) / abs(prior)
+  # Positive YoY means WORSE (days grew). Missing data → 0.0 (rule silently
+  # skipped by red_line_engine when metric is missing).
+  revenue_yoy: float = 0.0
+  receivable_days_yoy: float = 0.0
+  inventory_days_yoy: float = 0.0
+
   data_completeness: float = 0.85
   source: str = "synthetic"           # 'real' | 'synthetic'
 
@@ -206,6 +217,112 @@ def _returns_from_daily(df: pl.DataFrame, n_days: int = 252) -> np.ndarray:
   return chrono["pct_chg"].to_numpy() / 100.0
 
 
+def _row_by_end_date(df: pl.DataFrame, target: date) -> dict | None:
+  """Return the first row whose end_date matches ``target``, or None.
+
+  Handles both '20260331' and '2026-03-31' string variants that Tushare
+  APIs return depending on endpoint. Uses the LATEST filing per period
+  (multiple filings can share end_date when a company restates prior
+  results); assumes upstream sort by f_ann_date desc has already been
+  applied by financials._filter_by_disclosure.
+  """
+  if df.is_empty() or "end_date" not in df.columns:
+    return None
+  target_norm = target.strftime("%Y%m%d")
+  for row in df.iter_rows(named=True):
+    ed = row.get("end_date")
+    if not ed:
+      continue
+    if str(ed).replace("-", "") == target_norm:
+      return row
+  return None
+
+
+def _days_in_period(end: date) -> int:
+  """Cumulative days from start-of-year to ``end`` — matches Tushare YTD
+  income convention (Q1=90, H1=181, Q3=273, Y=365)."""
+  return (end - date(end.year, 1, 1)).days + 1
+
+
+def _compute_working_capital_yoy(
+  ic: pl.DataFrame, bs: pl.DataFrame, latest: date | None,
+) -> tuple[float, float, float]:
+  """Return (revenue_yoy, receivable_days_yoy, inventory_days_yoy).
+
+  Requires TWO periods of aligned income + balancesheet data: the latest
+  disclosed period and the same period one year earlier. Returns 0.0 for
+  any metric that can't be computed (missing prior-year row, zero denom,
+  etc.) — red_line_engine will skip rules referencing missing metrics.
+
+  Days convention: cumulative days from start-of-year to period-end
+  (matches Tushare YTD income statement). Comparing Q1 vs Q1 both use ~90
+  days so the ratio is comparable.
+  """
+  if latest is None:
+    return 0.0, 0.0, 0.0
+  try:
+    prev = date(latest.year - 1, latest.month, latest.day)
+  except ValueError:
+    # e.g. Feb 29 → Feb 28 previous year
+    prev = date(latest.year - 1, latest.month, 28)
+
+  ic_cur = _row_by_end_date(ic, latest)
+  ic_prev = _row_by_end_date(ic, prev)
+  bs_cur = _row_by_end_date(bs, latest)
+  bs_prev = _row_by_end_date(bs, prev)
+  if not (ic_cur and ic_prev and bs_cur and bs_prev):
+    return 0.0, 0.0, 0.0
+
+  def _f(row: dict, key: str) -> float | None:
+    v = row.get(key)
+    if v is None:
+      return None
+    try:
+      return float(v)
+    except (TypeError, ValueError):
+      return None
+
+  rev_cur = _f(ic_cur, "total_revenue")
+  rev_prev = _f(ic_prev, "total_revenue")
+  cogs_cur = _f(ic_cur, "oper_cost")
+  cogs_prev = _f(ic_prev, "oper_cost")
+  ar_cur = _f(bs_cur, "accounts_receiv")
+  ar_prev = _f(bs_prev, "accounts_receiv")
+  inv_cur = _f(bs_cur, "inventories")
+  inv_prev = _f(bs_prev, "inventories")
+
+  d_cur = _days_in_period(latest)
+  d_prev = _days_in_period(prev)
+
+  # revenue YoY (Tushare YTD, so periods are comparable)
+  rev_yoy = 0.0
+  if rev_cur is not None and rev_prev and rev_prev > 0:
+    rev_yoy = (rev_cur - rev_prev) / abs(rev_prev)
+
+  # receivable days YoY
+  ar_days_yoy = 0.0
+  if ar_cur is not None and ar_prev is not None and rev_cur and rev_prev and rev_cur > 0 and rev_prev > 0:
+    ar_days_cur = ar_cur * d_cur / rev_cur
+    ar_days_prev = ar_prev * d_prev / rev_prev
+    if ar_days_prev > 0:
+      ar_days_yoy = (ar_days_cur - ar_days_prev) / ar_days_prev
+
+  # inventory days YoY — prefer COGS denom, fall back to revenue if COGS missing.
+  # Using revenue as fallback biases toward showing IMPROVEMENT (larger denom),
+  # so if it still trips 30% threshold that's a strong signal.
+  inv_days_yoy = 0.0
+  if inv_cur is not None and inv_prev is not None:
+    denom_cur = cogs_cur if (cogs_cur and cogs_cur > 0) else rev_cur
+    denom_prev = cogs_prev if (cogs_prev and cogs_prev > 0) else rev_prev
+    if denom_cur and denom_prev and denom_cur > 0 and denom_prev > 0:
+      inv_days_cur = inv_cur * d_cur / denom_cur
+      inv_days_prev = inv_prev * d_prev / denom_prev
+      if inv_days_prev > 0:
+        inv_days_yoy = (inv_days_cur - inv_days_prev) / inv_days_prev
+
+  return float(rev_yoy), float(ar_days_yoy), float(inv_days_yoy)
+
+
 async def _build_from_tushare(ts_code: str, as_of: date, fallback: RiskBundle) -> RiskBundle:
   client = get_tushare_client()
   if not client.is_ready():
@@ -261,6 +378,12 @@ async def _build_from_tushare(ts_code: str, as_of: date, fallback: RiskBundle) -
   # P0 — series of (end_date, cumulative_value) for the last up to 8 reports.
   # Used by thesis_writer to give LLM concrete recent-period numbers.
   latest_period, q_ni_series, q_rev_series = _extract_quarterly_series(ic)
+
+  # S4.P0.5 — working-capital YoY for context-aware red lines. All 0.0
+  # when prior-year data is unavailable → red_line_engine skips those rules.
+  rev_yoy, ar_days_yoy, inv_days_yoy = _compute_working_capital_yoy(
+    ic, bs, latest_period,
+  )
   gm_rows = fi["gross_margin"].drop_nulls().to_list() if "gross_margin" in fi.columns else []
   gm = float(gm_rows[0]) / 100.0 if gm_rows else fallback.gross_margin
   gm_prev = float(gm_rows[1]) / 100.0 if len(gm_rows) > 1 else fallback.gross_margin_prev
@@ -305,6 +428,9 @@ async def _build_from_tushare(ts_code: str, as_of: date, fallback: RiskBundle) -
     latest_report_period=latest_period,
     quarterly_net_income=q_ni_series,
     quarterly_revenue=q_rev_series,
+    revenue_yoy=rev_yoy,
+    receivable_days_yoy=ar_days_yoy,
+    inventory_days_yoy=inv_days_yoy,
     data_completeness=0.92 if used_any_real else 0.5,
     source="real" if used_any_real else "synthetic",
   )
