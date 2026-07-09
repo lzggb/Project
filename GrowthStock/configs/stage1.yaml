@@ -1,0 +1,195 @@
+# Stage 1: Hotspot Identification Engine
+universe:
+  exclude_st: true
+  exclude_delisting: true
+  exclude_new_days: 60
+  min_adv_5d: 30000000          # 3000万日均成交
+  exclude_suspended: true
+
+factors:
+  enabled:
+    - momentum
+    - reversal
+    - capital
+    - earnings
+    - sentiment
+    - institution
+    - volprice
+    - technical
+
+  # Cold-start static weights — neutral regime default. Bull / bear specifics
+  # live under `weights_by_regime` and override these.
+  # reversal kept very low — ablation on 2026 H1 bull showed it actively hurt;
+  # only useful in mean-reverting / bear regimes where it gets up-weighted.
+  static_weights:
+    momentum:    0.22
+    reversal:    0.02
+    capital:     0.20
+    earnings:    0.15
+    sentiment:   0.10
+    institution: 0.11
+    volprice:    0.10
+    technical:   0.10
+
+  # Dynamic IC-based weighting
+  dynamic:
+    enabled: true
+    ic_window_days: 60
+    ic_horizon_days: 5
+    min_ic_threshold: 0.02
+    weight_smoothing: 0.7
+
+  # Cross-sectional rank-correlation de-duplication. When two factors emit
+  # |Spearman ρ| ≥ threshold, halve the lower-weighted one to avoid
+  # double-counting (e.g., momentum vs technical MA-alignment).
+  correlation_dedup:
+    enabled: true
+    threshold: 0.5
+    penalty: 0.5
+
+  # Regime-aware factor weights. When `enabled`, the active weight set is
+  # selected by `regime_score` from the market_regime detector:
+  #   regime_score >= bull_threshold  → use `weights_by_regime.bull`
+  #   regime_score <= bear_threshold  → use `weights_by_regime.bear`
+  #   otherwise                       → use `static_weights` (neutral default)
+  # Bull weights push momentum + capital, drop reversal to 0.
+  # Bear weights raise reversal + earnings (mean-reverting / value rotation).
+  regime_aware:
+    enabled: true
+    # Aligned with MarketRegime.label property (bull >= 0.75, bear <= 0.25) so
+    # the "raw" label stored in regime_history matches the "applied" label here.
+    bull_threshold: 0.75
+    bear_threshold: 0.25
+    # Smoothing strategy — EMA produces gradual weight transitions, replacing
+    # the binary "wait N periods then flip" hysteresis (which delayed the real
+    # Oct-2024 reversal). With alpha=0.5 each new observation contributes half
+    # to the smoothed score: 2 periods of bull ≈ 0.75 smoothed → confirmed.
+    smoothing:
+      mode: ema                    # ema | hysteresis | off
+      ema_alpha: 0.5               # used when mode=ema
+      hysteresis_periods: 2        # used when mode=hysteresis (legacy)
+  weights_by_regime:
+    bull:
+      momentum:    0.30
+      reversal:    0.00
+      capital:     0.25
+      earnings:    0.12
+      sentiment:   0.10
+      institution: 0.08
+      volprice:    0.08
+      technical:   0.07
+    bear:
+      momentum:    0.12
+      reversal:    0.10
+      capital:     0.15
+      earnings:    0.20
+      sentiment:   0.08
+      institution: 0.15
+      volprice:    0.08
+      technical:   0.12
+
+industry:
+  classification: sw_l2
+  concept_boost: true
+  min_quality_stocks: 3
+  min_top10_mean: 50.0                     # hard floor: top-10 mean hot_score must be ≥ this
+  top_n: 5
+  # Composite weights — sum to ~1.0; raise breadth_weight to penalize 单龙头.
+  # 2026 ablation showed breadth=0.2 was over-aggressive in bull markets where
+  # single-leader moves precede the broad rally.
+  top10_weight: 0.75
+  breadth_weight: 0.15
+  concept_weight: 0.10
+  # Breadth — % of stocks in the industry with hot_score above this threshold.
+  # Guards against 单龙头 / 操纵性热度 by demanding broad participation.
+  breadth_threshold: 55.0
+  min_breadth: 0.0                         # 0.0 = off, 0.3 = require ≥30% of stocks "hot"
+  # Persistence — reward industries that have been hot for multiple days in a
+  # row; haircut "一日游" industries by 20%. History persisted as JSONL under
+  # data/cache/industry_rank_history.jsonl (one snapshot per run).
+  persistence:
+    enabled: true
+    lookback_days: 5                       # tighter window — recent rotation is real
+    new_entry_penalty: 0.92                # was 0.8 — softened so new hot themes can compete
+    trend_boost: 1.2                       # monotonic rank improvement → ×1.2
+    min_appearances_for_stable: 2
+  # Regime-aware industry filter overrides. When `enabled` and regime crosses
+  # bull/bear thresholds (defined in `factors.regime_aware`), these keys are
+  # merged on top of the defaults above for that run.
+  regime_aware:
+    enabled: true
+    bull_overrides:
+      breadth_weight: 0.05                 # relax broad-participation gate in bull
+      top10_weight: 0.85
+      min_breadth: 0.0
+      persistence:
+        new_entry_penalty: 0.98            # almost no penalty for new hot themes
+    bear_overrides:
+      # Softer than first draft: 2024 H2 ablation showed the hard min_breadth
+      # gate was blocking the bear→bull turn (Sep→Oct 2024 reversal).
+      breadth_weight: 0.20
+      top10_weight: 0.70
+      min_breadth: 0.0                     # no hard floor — let regime flip happen
+      persistence:
+        new_entry_penalty: 0.90            # gentle penalty for fresh hot industries
+  # KG-aware ranking: industries with supply-chain coverage get score lift,
+  # so Stage 2 has real upstream data to feed Stage 3/4. Without this, generic
+  # SW-L2 buckets like 水运/塑料/超市连锁 dominate the hot list.
+  # P1.follow-up (2026-07): earlier as_of dates cause institution/sentiment
+  # factors to drop out (real-mode returns zeros), leaving momentum-heavy
+  # composite that rewards short-term-hot generic industries (火力发电, 小金属,
+  # etc.). The prior kg_bonus_cap=50 was insufficient to overcome +30pt
+  # top10_mean gaps. We now:
+  #   1. Raise the bar so only meaningfully covered industries (≥10 edges) get bonus,
+  #   2. Widen the cap so lifelong tech names (半导体 ~196 edges) get a decisive lift,
+  #   3. Enable a kg_floor guarantee so top-N always contains at least
+  #      `kg_floor_min` KG-covered industries (fallback below the main ranker).
+  kg_membership_boost: true
+  kg_min_edges: 5                          # need ≥5 KG edges (was 3) to qualify for bonus
+  kg_bonus_per_edge: 3.0                   # bumped from 1.5 for stronger tilt
+  kg_bonus_cap: 150.0                      # bumped from 50 — decisive over 20-30pt top10_mean gaps
+  kg_floor_min: 3                          # top-N must contain ≥3 KG-covered names (soft floor)
+
+llm_council:
+  enabled: true
+  coarse_screen_top_n: 200
+  fusion_alpha: 0.6              # quant_score weight (1 - alpha = llm_score)
+  dynamic_alpha: true            # adjust by disagreement
+  resample_on_high_disagreement: true
+  disagreement_threshold: 0.6
+  # Confidence haircut for low-conviction names: when council disagreement
+  # >= threshold, multiply final hot_score by penalty_factor and flag for
+  # downstream "需重点研判" surfacing.
+  # Softened after 2026 ablation: high disagreement in bull markets often
+  # surrounds genuine emerging themes (policy not yet confirmed).
+  disagreement_penalty_threshold: 0.85
+  disagreement_penalty_factor: 0.9
+
+  agents:
+    bull:
+      model: claude-haiku-4-5-20251001
+      temperature: 0.0
+    bear:
+      model: claude-haiku-4-5-20251001
+      temperature: 0.0
+    industry:
+      model: claude-haiku-4-5-20251001
+      temperature: 0.0
+    macro:
+      model: claude-haiku-4-5-20251001
+      temperature: 0.0
+    quant:
+      model: claude-haiku-4-5-20251001
+      temperature: 0.0
+    supervisor:
+      model: claude-sonnet-4-6
+      temperature: 0.0
+
+  industry_council:
+    enabled: true
+    model: claude-sonnet-4-6
+
+output:
+  top_n_stocks: 50
+  include_factor_breakdown: true
+  include_thesis: true

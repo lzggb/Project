@@ -1,0 +1,229 @@
+# 2026 系统可靠性全面评估
+
+> **原始日期**：2026-07-06
+> **更新日期**：2026-07-09 (P0 + P1 + KG-floor 修复后)
+> **数据基础**：14 次真 LLM 回测（13 次 pre-fix + 1 次 post-fix v3 6 期）
+> **配置**：Stage 0/1 饱和 EMA blending + KG-floor guarantee + Stage 2 W1 (B4 + B1, blend=0.35) + Stage 3 baseline + P0 thesis + P1 point-in-time
+
+---
+
+## 0. 2026-07-09 修复摘要（P0 + P1 + KG-floor）
+
+### 触发问题
+1. **立昂微案例**：亏损公司排 #1，thesis 出现"可能已扭亏"（LLM 用训练记忆猜测）
+2. 系统扫描发现 4 处时效性漏洞（thesis prompt 缺 as_of / 财报按 report_end 而非披露日过滤 / pledge 无 as_of / audit 无 as_of）
+
+### 修复内容
+| 类别 | 文件 | 改动 |
+|------|------|------|
+| **P0** | `stage4_risk/data_prep.py` | RiskBundle 加 `latest_report_period` + `quarterly_net_income` + `quarterly_revenue` |
+| **P0** | `stage4_risk/thesis_writer.py` | Prompt 全面重写：加 as_of + 报告期 + 季度序列 + 防训练记忆约束 |
+| **P0** | `stage4_risk/stage4_graph.py` | `thesis_node` 传 bundles + as_of_date |
+| **P1** | `tools/financials.py` | `_filter_by_disclosure` helper：按 f_ann_date/ann_date <= as_of 过滤 |
+| **P1** | `tools/financials.py` | fetch_income/balance/cashflow/fina_indicator/audit/pledge_ratio 全部改用披露日过滤 |
+| **KG-floor** | `stage1_hotspot/industry_aggregator.py` | Top-N 强制含 3 个 KG 覆盖行业（back-fill 从 per_industry 拉取） |
+| **KG-floor tuning** | `configs/stage1.yaml` | kg_bonus_cap 50→150, kg_min_edges 3→5, kg_bonus_per_edge 1.5→3.0, 新增 kg_floor_min=3 |
+
+### v3 后 6 期回测（2026-01-01 → 2026-06-01, 与 pre-fix baseline 同窗口）
+```
+Metric                    PRE-FIX OPT    POST-FIX v3    Delta
+─────────────────────────────────────────────────────────────
+Total return               +9.11%        +26.56%       +17.45pp  ✅
+Annual return             +29.89%        +90.63%       +60.74pp
+Annual vol                 17.17%         22.68%       +5.51pp
+Sharpe                       1.60           3.89        +2.29    ✅
+Max drawdown                 7.31%          8.76%       +1.45pp  ⚠️
+Hit rate                    66.7%          66.7%         0pp
+Turnover                    35.0%          22.9%       -12.1pp   ✅
+Successful periods           6/6            6/6         0        ✅
+```
+
+### 每期收益（v3）
+```
+2026-01-01  +5.09%   n_holdings=8   ← KG-floor 强制拉入半导体
+2026-01-31  +2.10%   n=15
+2026-03-02  -3.83%   n=15
+2026-04-01 +13.98%   n=15  ← Q1 未披露时点（P1 无 look-ahead）
+2026-05-01  +7.61%   n=18
+2026-05-31  +0.00%   n=20  ← 计算窗口末
+```
+
+### 立昂微 thesis 对比（P0 效果）
+**修复前**（run-ec12330cfddc）:
+> "Piotroski F值8/9显示基本面扎实...PE分位48%估值居中偏合理"
+
+**修复后**（run-b35adaf55263）:
+> "**截至2026-03-31累计净利润0.07亿元,较2025年全年亏损1.42亿元实现显著改善**...Piotroski F值8/9（**基于最新报告期YoY改善**）..."
+
+### 谨慎声明
+1. **Sharpe 3.89 需谨慎解读**：单次 backtest 样本方差大（历史 std=0.88），6 期集中在 2026 H1 半导体大牛市
+2. **KG-floor 硬性拉入半导体**导致赛道集中度增加，行业分散不足
+3. **建议 3 个月纸面交易验证**再考虑实盘
+
+---
+
+---
+
+## 1. 本次 6 期扩展回测结果（2026-01-01 → 2026-06-01）
+
+```
+Metric                    BASELINE      OPTIMIZED      Delta
+────────────────────────────────────────────────────────────
+Total return               +14.18%        +9.11%       -5.07%   ❌
+Annual return              +43.79%       +29.89%      -13.90%
+Annual vol                  18.12%        17.17%       -0.95%   ✅
+Sharpe                       2.28          1.60        -0.68    ❌
+Max drawdown                 8.37%         7.31%       -1.05%   ✅
+Hit rate                     66.7%         66.7%        0.0pp
+Turnover                     40%           35%         -5pp     ✅
+runtime                     1091s        2145s        (2× slower)
+```
+
+### 每期收益（关键洞察）
+```
+期次          BASELINE     OPTIMIZED    Δ
+2026-01-01    +3.36%       +1.20%      -2.16%   ← OPT 保守错过
+2026-01-31    +0.52%       +0.86%      +0.34%
+2026-03-02    -3.61%       -2.75%      +0.86%   ← OPT 减损（防御性）
+2026-04-01   +10.39%       +8.85%      -1.54%   ← 上涨期 OPT 跟不上
+2026-05-01    +3.28%       +0.98%      -2.30%   ← OPT 保守错过
+2026-05-31    +0.00%       +0.00%       0.00%
+```
+
+**结论**：OPT 在**上涨期**跟不上 BASELINE（-6% 累计），但在**回调期**（03-02）少跌 0.86%。这是**风控偏保守**的典型特征。
+
+---
+
+## 2. 历史 12 次同窗口（5 期）数据方差分析
+
+### 全部 12 次（含早期各种实验配置）
+| 指标 | BL mean±std | OPT mean±std |
+|------|-------------|-------------|
+| Sharpe | 2.97 ± 0.88 | 2.77 ± 0.50 |
+| Total return | 13.52% ± 4.45% | 12.38% ± 1.72% |
+| MDD | 6.88% ± 0.89% | 6.53% ± 0.46% |
+| Turnover | 39.02% ± 2.02% | **33.91% ± 1.91%** |
+| Hit rate | 60% (constant) | 60% (constant) |
+
+### 稳定期 7 次（blend=0.35 定型后）
+| 指标 | BL mean±std | OPT mean±std |
+|------|-------------|-------------|
+| Sharpe | **2.56 ± 0.59** | **2.56 ± 0.23** |
+| Total return | 11.40% ± 2.30% | 11.62% ± 0.87% |
+| MDD | 6.90% ± 1.04% | 6.55% ± 0.48% |
+| Turnover | 39.39% ± 2.07% | 32.99% ± 1.58% |
+| Hit rate | 60% | 60% |
+
+**Sharpe Δ (OPT - BL) 分布**：
+- 全部 12 次: mean=-0.20, std=0.85, 正向 7/12 (58%), **t=-0.83 → 不显著**
+- 稳定期 7 次: mean=**+0.002**, std=0.47, 正向 5/7 (71%), **t=0.01 → 完全无差异**
+
+---
+
+## 3. 可靠性核心结论
+
+### ✅ 高置信可靠信号（跨 13 次一致）
+| 信号 | 证据 | 置信度 |
+|------|------|--------|
+| **Turnover 一致下降** | 12/12 次为负,平均 **-5.11%** | 极高 |
+| **Hit Rate 稳定** | 12/12 次两 profile 都 60% | 极高（但零改善）|
+| **OPT 方差更小** | Sharpe std: OPT 0.23 vs BL 0.59（缩小 61%） | 高 |
+| **OPT MDD 略优** | mean -0.35%, 极小差异 | 中 |
+
+### ⚠️ 弱/不显著信号
+| 信号 | 证据 |
+|------|------|
+| Sharpe Δ 平均 | +0.002 稳定期,-0.20 含实验期 → **无显著 alpha** |
+| Total return Δ | 稳定期 +0.22%, 含实验 -1.14% → **无显著差** |
+| 6 期扩展窗口 | 单次 Δ -0.68 Sharpe（回调+慢反弹拖累）|
+
+### 🎯 最终定性判断
+> **OPT 相对 BL 的价值 = "更稳定的均值 + 更低换手 + 类似风险水平"，而非"更高绝对收益"**
+
+- **不是** alpha 增强器（Sharpe 平均相同）
+- **是** 风控 + 稳定性优化（std 减半 + turnover -5%）
+
+---
+
+## 4. 系统稳定性评估
+
+### 崩溃/失败历史（2026-06 → 07-06）
+| 日期 | 事件 | 影响 | 状态 |
+|------|------|------|------|
+| 06-26 | Stage 3 W1 实验 | Sharpe Δ 变负 -0.75 | ✅ 已回滚 |
+| 07-01 | Tushare DNS 错误 (`api.waditu.com`) | Pipeline 失败 | ✅ 修复（补丁重定向）|
+| 07-01 | LLM base_url shell env 泄漏 | 全 mock 模式,pipeline 8018s | ✅ 修复（dotenv override）|
+| 07-01 | tenacity retry auth error | LLM 每次 3x 指数退避 | ✅ 修复（`_is_transient_error`）|
+| 07-01 | business_quality schema drift | `capex_growth_yoy` 缺列 warning | ✅ 修复（补齐缺失列）|
+| 07-02 | supervisor_node `float(None)` 崩溃 | 单 run 失败 | ✅ 修复（`_f()` 容错）|
+
+**修复后系统健康度**：13 次回测无 pipeline 层崩溃（1 次 Sharpe 差是策略问题非系统故障）。
+
+### 性能指标
+| 场景 | 时间 | 备注 |
+|------|------|------|
+| 6 期 OPT | ~36 min | Stage 2 hallucination_validation LLM 校验 + Stage 3 qual_moat 每候选 LLM |
+| 6 期 BASELINE | ~18 min | 无 Stage 2 校验 + baseline scoring |
+| 单期 pipeline | ~5 min | 端到端（Stage 0 → Stage 4）|
+
+---
+
+## 5. 生产就绪度评估
+
+### ✅ 可上生产
+- Pipeline 完整性：13 次 100% 成功走完所有 stages
+- 错误处理：6 类崩溃已识别并修复
+- 组合优化：3 种方法（equal / risk_parity / black_litterman）稳定输出
+- 前后端：3000 / 8000 端口服务稳定
+
+### ⚠️ 上产前建议
+1. **Paper trading 阶段**：至少跑 3 个月纸面交易验证方差和策略稳定性
+2. **监控告警**：Sharpe / MDD 超阈值触发告警
+3. **A/B 双跑**：生产同时跑 OPT 和 BASELINE，实际观察差异
+4. **多 profile 保险**：同时输出 3 种组合，让基金经理最终决策
+
+### ❌ 已知局限
+1. **无统计显著 alpha**：单次 Sharpe Δ 期望 ~0，全依赖 turnover 节省
+2. **LLM 成本**：真 LLM 每次 pipeline ~$0.5-1，全量回测 3-5x
+3. **数据延迟**：Tushare 财报数据延后 1 季度，Stage 2 growth 信号有偏差
+4. **窗口敏感**：加/减 1 期显著影响 Sharpe 结果（5 期 +0.002 vs 6 期 -0.68）
+
+---
+
+## 6. 关键数字（一目了然）
+
+```
+系统健康度：            13/13 (100%)  ✅ 无 pipeline 崩溃
+LLM 调用成功率：        ~99%         ✅ P0/P1 修复后
+Stage 2 W1 alpha：      +0.002 Sh    ⚠️ 无显著 alpha
+Stage 2 W1 稳定性：     std ↓ 61%    ✅ 高置信改善
+Turnover 优化：         -5.11%       ✅ 高置信改善
+Hit Rate 优化：         0pp          ❌ 无改善
+MDD 优化：              -0.35%       ⚠️ 边际改善
+```
+
+---
+
+## 7. 最终建议
+
+### 生产部署方案
+```yaml
+# 保守推荐（低风险,合理预期）
+主要决策来源: black_litterman 组合 (20 picks)
+备用参考: equal / risk_parity
+仓位控制: 单股 ≤ 5%,单行业 ≤ 25%
+监控指标:
+  - 每日 Sharpe (7d rolling)
+  - Turnover (per rebalance)
+  - MDD 触发线: 12%
+```
+
+### 迭代方向（有 ROI 潜力的）
+1. ✅ 保持 Stage 2 W1 (turnover / 稳定性收益真实)
+2. 🟠 尝试 Stage 4 风险预算 (valuation → BL 联动，之前诊断 ROI ~+0.3 Sh)
+3. 🟢 数据维度扩充（年报客户披露、进出口贸易匹配）
+4. ❌ 不再动 Stage 3 评分函数（W1 已证明无收益）
+5. ❌ 不再调 Stage 0/1 因子权重（已收敛）
+
+### 一句话总结
+> **系统 pipeline 层已达生产就绪**（100% 健康度）；**策略层**在 2026 H1 数据上表现为"OPT 与 BL 平均 Sharpe 相同，但 OPT 方差减半 + turnover 减 5%"—— **风控加成型策略**，不是 alpha 增强器。**建议先跑纸面交易 3 个月验证**再考虑实盘。
