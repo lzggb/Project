@@ -1,0 +1,110 @@
+{
+  "config": {
+    "start": "2026-01-01",
+    "end": "2026-05-01",
+    "freq": "monthly",
+    "industries": [
+      "光模块",
+      "储能",
+      "电池",
+      "人形机器人",
+      "半导体"
+    ]
+  },
+  "baseline": {
+    "label": "BASELINE",
+    "stats": {
+      "total_return": 0.12265161985089068,
+      "benchmark_return": 0.01898554787427953,
+      "annual_return": 0.4751059834325406,
+      "annual_vol": 0.1694180905272782,
+      "sharpe": 2.6567763771560875,
+      "max_drawdown": 0.07514623145874177,
+      "information_ratio": 0.0,
+      "hit_rate": 0.6,
+      "avg_turnover": 0.3987673783968587,
+      "rebalance_count": 5
+    },
+    "elapsed": 837.8333570957184,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2026-01-01",
+        "period_return": 0.036197033886760765,
+        "turnover": 0.3,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-01-31",
+        "period_return": 0.0150253052386351,
+        "turnover": 0.4580378598712861,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-03-02",
+        "period_return": -0.027599073525828244,
+        "turnover": 0.3634671643487737,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-04-01",
+        "period_return": 0.09769182280146804,
+        "turnover": 0.4490178428632886,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-05-01",
+        "period_return": 0.0,
+        "turnover": 0.42331402490094533,
+        "n_holdings": 20
+      }
+    ]
+  },
+  "optimized": {
+    "label": "OPTIMIZED",
+    "stats": {
+      "total_return": 0.12627786908285543,
+      "benchmark_return": 0.01898554787427953,
+      "annual_return": 0.4911764957436411,
+      "annual_vol": 0.1624888455169066,
+      "sharpe": 2.8689753526875856,
+      "max_drawdown": 0.06460639458343155,
+      "information_ratio": 0.0,
+      "hit_rate": 0.6,
+      "avg_turnover": 0.3583940619865731,
+      "rebalance_count": 5
+    },
+    "elapsed": 746.2115659713745,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2026-01-01",
+        "period_return": 0.0318199656610334,
+        "turnover": 0.30000000000000004,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-01-31",
+        "period_return": 0.01917843182444212,
+        "turnover": 0.44070990675158317,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-03-02",
+        "period_return": -0.025634625777063658,
+        "turnover": 0.33888924752664196,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-04-01",
+        "period_return": 0.09918187061428907,
+        "turnover": 0.3368729286143007,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2026-05-01",
+        "period_return": 0.0,
+        "turnover": 0.3754982270403395,
+        "n_holdings": 20
+      }
+    ]
+  }
+}

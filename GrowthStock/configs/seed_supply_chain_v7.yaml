@@ -1,0 +1,122 @@
+# V7 种子扩展 — AGI / Agent 5 主题细分
+# 与现有 "AI 应用 / 大模型" (v6) 关系:
+#   - "AI 应用" 保留为综合层 (跨场景平台 / SaaS / 算力调度)
+#   - 本 v7 在垂直方向细化:训练侧 / Agent / 多模态 / 具身 / 数据要素
+# 与 "人形机器人" / "机器人" / "国产GPU" 边界: 后者侧重硬件;具身智能聚焦 AI 软件栈。
+
+# ──────────────────────────────────────────────────────────────
+# 1. AGI 基础大模型 / 训练
+#    通用大模型训练侧:模型公司 + 训练框架 + 预训练数据基础
+# ──────────────────────────────────────────────────────────────
+AGI 基础大模型 / 训练:
+  - segment: 模型研发主体
+    companies:
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.95}
+      - {ts_code: "002405.SZ", name: "四维图新", strength: 0.30}
+      - {ts_code: "603019.SH", name: "中科曙光", strength: 0.55}
+      - {ts_code: "002253.SZ", name: "海立美达", strength: 0.20}
+      - {ts_code: "603444.SH", name: "吉比特", strength: 0.20}
+  - segment: 训练框架 / 工具链
+    companies:
+      - {ts_code: "688787.SH", name: "海天瑞声", strength: 0.65}
+      - {ts_code: "002195.SZ", name: "二三四五", strength: 0.20}
+      - {ts_code: "300033.SZ", name: "同花顺", strength: 0.30}
+  - segment: 训练集群 / 算力调度
+    companies:
+      - {ts_code: "000977.SZ", name: "浪潮信息", strength: 0.85}
+      - {ts_code: "603019.SH", name: "中科曙光", strength: 0.85}
+      - {ts_code: "300383.SZ", name: "光环新网", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 2. 智能体 Agent / 工作流
+#    Agent 框架、垂直行业 Agent、RPA、Copilot
+# ──────────────────────────────────────────────────────────────
+智能体 Agent / 工作流:
+  - segment: Agent 平台 / 框架
+    companies:
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.65}
+      - {ts_code: "688787.SH", name: "海天瑞声", strength: 0.55}
+      - {ts_code: "300033.SZ", name: "同花顺", strength: 0.65}
+      - {ts_code: "002410.SZ", name: "广联达", strength: 0.55}
+  - segment: 垂直行业 Agent
+    companies:
+      - {ts_code: "600588.SH", name: "用友网络", strength: 0.85}
+      - {ts_code: "002439.SZ", name: "启明星辰", strength: 0.45}
+      - {ts_code: "600570.SH", name: "恒生电子", strength: 0.85}
+      - {ts_code: "300170.SZ", name: "汉得信息", strength: 0.70}
+      - {ts_code: "600845.SH", name: "宝信软件", strength: 0.65}
+  - segment: RPA / 流程自动化
+    companies:
+      - {ts_code: "002195.SZ", name: "二三四五", strength: 0.30}
+      - {ts_code: "300290.SZ", name: "荣科科技", strength: 0.55}
+      - {ts_code: "300166.SZ", name: "东方国信", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 3. 多模态 AIGC / 内容生成
+#    文生图、文生视频、3D 生成、TTS / 语音克隆
+# ──────────────────────────────────────────────────────────────
+多模态 AIGC / 内容生成:
+  - segment: 视频 / 图像生成
+    companies:
+      - {ts_code: "002624.SZ", name: "完美世界", strength: 0.55}
+      - {ts_code: "603444.SH", name: "吉比特", strength: 0.45}
+      - {ts_code: "300251.SZ", name: "光线传媒", strength: 0.40}
+      - {ts_code: "002517.SZ", name: "恺英网络", strength: 0.40}
+      - {ts_code: "002555.SZ", name: "三七互娱", strength: 0.55}
+  - segment: TTS / 语音克隆
+    companies:
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.85}
+      - {ts_code: "688787.SH", name: "海天瑞声", strength: 0.65}
+  - segment: 数字人 / 虚拟主播
+    companies:
+      - {ts_code: "300043.SZ", name: "星辉娱乐", strength: 0.30}
+      - {ts_code: "300027.SZ", name: "华谊兄弟", strength: 0.30}
+      - {ts_code: "002602.SZ", name: "世纪华通", strength: 0.45}
+      - {ts_code: "300364.SZ", name: "中文在线", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 4. 具身智能 (AI for Robots)
+#    AI 大模型与机器人结合 — 算法侧 (硬件已在 "人形机器人" 主题)
+# ──────────────────────────────────────────────────────────────
+具身智能 / AI 机器人算法:
+  - segment: 大模型驱动算法
+    companies:
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.55}
+      - {ts_code: "300124.SZ", name: "汇川技术", strength: 0.45}
+      - {ts_code: "688160.SH", name: "步科股份", strength: 0.65}
+      - {ts_code: "002527.SZ", name: "新时达", strength: 0.40}
+  - segment: 训练仿真 / Sim2Real
+    companies:
+      - {ts_code: "688787.SH", name: "海天瑞声", strength: 0.40}
+      - {ts_code: "300624.SZ", name: "万兴科技", strength: 0.30}
+      - {ts_code: "002405.SZ", name: "四维图新", strength: 0.45}
+  - segment: 感知融合 / VLA 模型
+    companies:
+      - {ts_code: "002415.SZ", name: "海康威视", strength: 0.55}
+      - {ts_code: "002236.SZ", name: "大华股份", strength: 0.40}
+      - {ts_code: "300188.SZ", name: "美亚柏科", strength: 0.30}
+      - {ts_code: "002472.SZ", name: "双环传动", strength: 0.30}
+
+# ──────────────────────────────────────────────────────────────
+# 5. 数据要素 / AI 训练数据
+#    数据标注、合规数据交易、政企数据资产化
+# ──────────────────────────────────────────────────────────────
+数据要素 / AI 训练数据:
+  - segment: 数据标注 / 加工
+    companies:
+      - {ts_code: "688787.SH", name: "海天瑞声", strength: 0.95}
+      - {ts_code: "002405.SZ", name: "四维图新", strength: 0.70}
+      - {ts_code: "300166.SZ", name: "东方国信", strength: 0.55}
+      - {ts_code: "300290.SZ", name: "荣科科技", strength: 0.40}
+  - segment: 数据交易 / 流通
+    companies:
+      - {ts_code: "300168.SZ", name: "万达信息", strength: 0.65}
+      - {ts_code: "600571.SH", name: "信雅达", strength: 0.45}
+      - {ts_code: "600536.SH", name: "中国软件", strength: 0.55}
+      - {ts_code: "300033.SZ", name: "同花顺", strength: 0.55}
+  - segment: 政企数据资产化
+    companies:
+      - {ts_code: "600845.SH", name: "宝信软件", strength: 0.55}
+      - {ts_code: "002253.SZ", name: "海立美达", strength: 0.20}
+      - {ts_code: "002439.SZ", name: "启明星辰", strength: 0.30}
+      - {ts_code: "688561.SH", name: "奇安信", strength: 0.45}

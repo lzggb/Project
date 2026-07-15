@@ -1,0 +1,126 @@
+{
+  "config": {
+    "start_date": "2023-01-01",
+    "end_date": "2024-12-31",
+    "freq": "monthly",
+    "industries": [
+      "光模块",
+      "储能",
+      "电池",
+      "人形机器人",
+      "半导体"
+    ]
+  },
+  "stats": {
+    "total_return": -0.11320684159067673,
+    "benchmark_return": 0.012088157573554748,
+    "annual_return": -0.06175042788215568,
+    "sharpe": -0.45445268111729575,
+    "max_drawdown": 0.4061159035420606,
+    "information_ratio": 0.0,
+    "hit_rate": 0.44,
+    "avg_turnover": 0.43353023953966363,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2023-01-01",
+        "period_return": 0.14274008853155262
+      },
+      {
+        "rebalance_date": "2023-01-31",
+        "period_return": -0.036002064780562115
+      },
+      {
+        "rebalance_date": "2023-03-02",
+        "period_return": -0.025687922771677307
+      },
+      {
+        "rebalance_date": "2023-04-01",
+        "period_return": -0.05214613212499497
+      },
+      {
+        "rebalance_date": "2023-05-01",
+        "period_return": 0.022050722471711026
+      },
+      {
+        "rebalance_date": "2023-05-31",
+        "period_return": 0.006559419121962451
+      },
+      {
+        "rebalance_date": "2023-06-30",
+        "period_return": -0.045298040783198434
+      },
+      {
+        "rebalance_date": "2023-07-30",
+        "period_return": -0.0852565033205076
+      },
+      {
+        "rebalance_date": "2023-08-29",
+        "period_return": -0.03791089082773891
+      },
+      {
+        "rebalance_date": "2023-09-28",
+        "period_return": 0.0256295812603633
+      },
+      {
+        "rebalance_date": "2023-10-28",
+        "period_return": -0.0005719713957276218
+      },
+      {
+        "rebalance_date": "2023-11-27",
+        "period_return": -0.03769873681276226
+      },
+      {
+        "rebalance_date": "2023-12-27",
+        "period_return": -0.0399175118158519
+      },
+      {
+        "rebalance_date": "2024-01-26",
+        "period_return": 0.004188744996207916
+      },
+      {
+        "rebalance_date": "2024-02-25",
+        "period_return": 0.005088449694119257
+      },
+      {
+        "rebalance_date": "2024-03-26",
+        "period_return": -0.037590837058783855
+      },
+      {
+        "rebalance_date": "2024-04-25",
+        "period_return": 0.005307987149076876
+      },
+      {
+        "rebalance_date": "2024-05-25",
+        "period_return": -0.021663078302864403
+      },
+      {
+        "rebalance_date": "2024-06-24",
+        "period_return": -0.03923049764312192
+      },
+      {
+        "rebalance_date": "2024-07-24",
+        "period_return": -0.06210005948669517
+      },
+      {
+        "rebalance_date": "2024-08-23",
+        "period_return": -0.01268411859832963
+      },
+      {
+        "rebalance_date": "2024-09-22",
+        "period_return": 0.1547340420051353
+      },
+      {
+        "rebalance_date": "2024-10-22",
+        "period_return": 0.06195907114276844
+      },
+      {
+        "rebalance_date": "2024-11-21",
+        "period_return": 0.004134351302341077
+      },
+      {
+        "rebalance_date": "2024-12-21",
+        "period_return": 0.017473125747538676
+      }
+    ]
+  }
+}

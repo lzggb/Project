@@ -1,0 +1,130 @@
+# V_quality 业务质量标注 — 与现有 seed v1-v9 合并加载
+# 仅覆盖各主题"龙头公司",作为 market_share / domestic_replacement 的人工锚点
+# 数据来源:券商深度研报 + 公司年报披露 (注明截至 2025-2026)
+#
+# 字段含义 (附在 company dict 上):
+#   market_share_pct:  0-1 该公司在 segment 的市占率小数
+#   domestic_replacement: 0-1 国产替代等级 (0.85=突破/0.55=推进/0.25=低基数)
+#   orders_growth_yoy: -1..+inf 在手订单或营收 YoY (无披露则不填)
+#
+# 这些是"行业第一梯队"标注,非全量公司。Path B LLM 抽取会从研报自动补全其他公司。
+
+半导体:
+  - segment: 半导体设备
+    companies:
+      - {ts_code: "688012.SH", name: "中微公司", strength: 0.95,
+         market_share_pct: 0.25, domestic_replacement: 0.85}
+      - {ts_code: "002371.SZ", name: "北方华创", strength: 0.95,
+         market_share_pct: 0.35, domestic_replacement: 0.85}
+      - {ts_code: "688082.SH", name: "盛美上海", strength: 0.85,
+         market_share_pct: 0.15, domestic_replacement: 0.85}
+      - {ts_code: "688200.SH", name: "华峰测控", strength: 0.85,
+         market_share_pct: 0.40, domestic_replacement: 0.85}
+  - segment: 半导体设计 EDA / IP
+    companies:
+      - {ts_code: "301269.SZ", name: "华大九天", strength: 0.95,
+         market_share_pct: 0.10, domestic_replacement: 0.85}
+
+光模块:
+  - segment: 光模块成品
+    companies:
+      - {ts_code: "300308.SZ", name: "中际旭创", strength: 0.95,
+         market_share_pct: 0.25, domestic_replacement: 0.55}
+      - {ts_code: "300502.SZ", name: "新易盛", strength: 0.90,
+         market_share_pct: 0.18, domestic_replacement: 0.55}
+      - {ts_code: "300394.SZ", name: "天孚通信", strength: 0.85,
+         market_share_pct: 0.15, domestic_replacement: 0.55}
+
+CPO / 数据中心:
+  - segment: 光通信模块
+    companies:
+      - {ts_code: "300308.SZ", name: "中际旭创", strength: 0.95,
+         market_share_pct: 0.25, domestic_replacement: 0.55}
+
+PCB:
+  - segment: PCB 龙头
+    companies:
+      - {ts_code: "002463.SZ", name: "沪电股份", strength: 0.85,
+         market_share_pct: 0.10, domestic_replacement: 0.55}
+      - {ts_code: "600183.SH", name: "生益科技", strength: 0.75,
+         market_share_pct: 0.18, domestic_replacement: 0.55}
+      - {ts_code: "002938.SZ", name: "鹏鼎控股", strength: 0.85,
+         market_share_pct: 0.12, domestic_replacement: 0.55}
+
+人形机器人:
+  - segment: 减速器
+    companies:
+      - {ts_code: "002472.SZ", name: "双环传动", strength: 0.85,
+         market_share_pct: 0.25, domestic_replacement: 0.55}
+      - {ts_code: "300124.SZ", name: "汇川技术", strength: 0.85,
+         market_share_pct: 0.15, domestic_replacement: 0.55}
+
+电池:
+  - segment: 电池龙头
+    companies:
+      - {ts_code: "300750.SZ", name: "宁德时代", strength: 0.95,
+         market_share_pct: 0.37, domestic_replacement: 0.85}
+
+光伏:
+  - segment: 硅料 / 硅片
+    companies:
+      - {ts_code: "002129.SZ", name: "TCL中环", strength: 0.85,
+         market_share_pct: 0.22, domestic_replacement: 0.85}
+
+特高压:
+  - segment: 输配电设备
+    companies:
+      - {ts_code: "600406.SH", name: "国电南瑞", strength: 0.95,
+         market_share_pct: 0.35, domestic_replacement: 0.85}
+      - {ts_code: "600312.SH", name: "平高电气", strength: 0.95,
+         market_share_pct: 0.25, domestic_replacement: 0.85}
+
+锂矿 / 锂资源:
+  - segment: 锂矿龙头
+    companies:
+      - {ts_code: "002460.SZ", name: "赣锋锂业", strength: 0.95,
+         market_share_pct: 0.13, domestic_replacement: 0.55}
+      - {ts_code: "002466.SZ", name: "天齐锂业", strength: 0.95,
+         market_share_pct: 0.12, domestic_replacement: 0.55}
+
+智能电网 / 配网:
+  - segment: 输配电设备
+    companies:
+      - {ts_code: "600406.SH", name: "国电南瑞", strength: 0.95,
+         market_share_pct: 0.35, domestic_replacement: 0.85}
+      - {ts_code: "600312.SH", name: "平高电气", strength: 0.95,
+         market_share_pct: 0.25, domestic_replacement: 0.85}
+
+灵巧手 / 机器人末端:
+  - segment: 减速器 / 关节
+    companies:
+      - {ts_code: "002472.SZ", name: "双环传动", strength: 0.85,
+         market_share_pct: 0.25, domestic_replacement: 0.55}
+
+AI 应用 / 大模型:
+  - segment: 大模型平台
+    companies:
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.95,
+         market_share_pct: 0.20, domestic_replacement: 0.85}
+
+智能体 Agent / 工作流:
+  - segment: 垂直行业 Agent
+    companies:
+      - {ts_code: "600588.SH", name: "用友网络", strength: 0.85,
+         market_share_pct: 0.30, domestic_replacement: 0.85}
+      - {ts_code: "600570.SH", name: "恒生电子", strength: 0.85,
+         market_share_pct: 0.45, domestic_replacement: 0.85}
+
+光刻胶 / 半导体材料:
+  - segment: 光刻胶
+    companies:
+      - {ts_code: "300236.SZ", name: "上海新阳", strength: 0.95,
+         market_share_pct: 0.15, domestic_replacement: 0.25}
+
+电子特气 / 半导体气体:
+  - segment: 高端电子特气
+    companies:
+      - {ts_code: "688268.SH", name: "华特气体", strength: 0.95,
+         market_share_pct: 0.20, domestic_replacement: 0.55}
+      - {ts_code: "688548.SH", name: "广钢气体", strength: 0.95,
+         market_share_pct: 0.18, domestic_replacement: 0.55}

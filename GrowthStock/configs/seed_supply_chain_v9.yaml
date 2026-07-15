@@ -1,0 +1,173 @@
+# V9 种子扩展 — 8 个剩余主题
+# 完成主题谱系最后一公里:基础设施 / 农业 / 跨境电商 / 区块链
+
+# ──────────────────────────────────────────────────────────────
+# 1. 玻纤 / 风电叶片基础
+# ──────────────────────────────────────────────────────────────
+玻纤 / 风电叶片基础:
+  - segment: 玻纤龙头
+    companies:
+      - {ts_code: "600176.SH", name: "中国巨石", strength: 0.95}
+      - {ts_code: "605006.SH", name: "山东玻纤", strength: 0.95}
+      - {ts_code: "300196.SZ", name: "长海股份", strength: 0.85}
+      - {ts_code: "002080.SZ", name: "中材科技", strength: 0.85}
+  - segment: 电子级 / 高端玻纤
+    companies:
+      - {ts_code: "603256.SH", name: "宏和科技", strength: 0.95}
+      - {ts_code: "002080.SZ", name: "中材科技", strength: 0.65}
+      - {ts_code: "600176.SH", name: "中国巨石", strength: 0.65}
+  - segment: 叶片应用 / 下游
+    companies:
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.40}
+      - {ts_code: "688295.SH", name: "中复神鹰", strength: 0.55}
+      - {ts_code: "002202.SZ", name: "金风科技", strength: 0.30}
+
+# ──────────────────────────────────────────────────────────────
+# 2. 钛合金 / 高端钛材
+# ──────────────────────────────────────────────────────────────
+钛合金 / 高端钛材:
+  - segment: 高端钛合金 (军工/航空)
+    companies:
+      - {ts_code: "600456.SH", name: "宝钛股份", strength: 0.95}
+      - {ts_code: "688122.SH", name: "西部超导", strength: 0.95}
+      - {ts_code: "002149.SZ", name: "西部材料", strength: 0.85}
+      - {ts_code: "688186.SH", name: "广大特材", strength: 0.55}
+  - segment: 钛矿 / 海绵钛
+    companies:
+      - {ts_code: "002978.SZ", name: "安宁股份", strength: 0.85}
+      - {ts_code: "000629.SZ", name: "钒钛股份", strength: 0.65}
+      - {ts_code: "002601.SZ", name: "龙佰集团", strength: 0.70}
+  - segment: 民用钛材
+    companies:
+      - {ts_code: "002149.SZ", name: "西部材料", strength: 0.55}
+      - {ts_code: "600456.SH", name: "宝钛股份", strength: 0.55}
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.30}
+
+# ──────────────────────────────────────────────────────────────
+# 3. 装配式建筑 / 钢结构
+# ──────────────────────────────────────────────────────────────
+装配式建筑 / 钢结构:
+  - segment: 钢结构总承
+    companies:
+      - {ts_code: "002541.SZ", name: "鸿路钢构", strength: 0.95}
+      - {ts_code: "600496.SH", name: "精工钢构", strength: 0.95}
+      - {ts_code: "002135.SZ", name: "东南网架", strength: 0.85}
+      - {ts_code: "600528.SH", name: "中铁工业", strength: 0.65}
+  - segment: 预制构件 / PC
+    companies:
+      - {ts_code: "002949.SZ", name: "华阳国际", strength: 0.85}
+      - {ts_code: "002271.SZ", name: "东方雨虹", strength: 0.30}
+      - {ts_code: "600585.SH", name: "海螺水泥", strength: 0.40}
+  - segment: 建筑总包 / 设计
+    companies:
+      - {ts_code: "601800.SH", name: "中国交建", strength: 0.55}
+      - {ts_code: "601668.SH", name: "中国建筑", strength: 0.70}
+      - {ts_code: "601789.SH", name: "宁波建工", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 4. 智慧城市 / 城市更新
+# ──────────────────────────────────────────────────────────────
+智慧城市 / 城市更新:
+  - segment: 智慧城市平台 / 软件
+    companies:
+      - {ts_code: "002065.SZ", name: "东华软件", strength: 0.95}
+      - {ts_code: "002368.SZ", name: "太极股份", strength: 0.85}
+      - {ts_code: "300168.SZ", name: "万达信息", strength: 0.85}
+      - {ts_code: "300212.SZ", name: "易华录", strength: 0.85}
+  - segment: 数字政务 / 政务云
+    companies:
+      - {ts_code: "301236.SZ", name: "软通动力", strength: 0.85}
+      - {ts_code: "600845.SH", name: "宝信软件", strength: 0.55}
+      - {ts_code: "002232.SZ", name: "启明信息", strength: 0.70}
+  - segment: 城市更新 / 智能建筑
+    companies:
+      - {ts_code: "002410.SZ", name: "广联达", strength: 0.65}
+      - {ts_code: "002415.SZ", name: "海康威视", strength: 0.55}
+      - {ts_code: "002271.SZ", name: "东方雨虹", strength: 0.30}
+
+# ──────────────────────────────────────────────────────────────
+# 5. 跨境电商 / 出海消费
+# ──────────────────────────────────────────────────────────────
+跨境电商 / 出海消费:
+  - segment: 品牌出海 / B2C
+    companies:
+      - {ts_code: "300866.SZ", name: "安克创新", strength: 0.95}
+      - {ts_code: "300592.SZ", name: "华凯易佰", strength: 0.95}
+      - {ts_code: "301376.SZ", name: "致欧科技", strength: 0.95}
+      - {ts_code: "001300.SZ", name: "三柏硕", strength: 0.65}
+  - segment: B2B 平台 / 服务
+    companies:
+      - {ts_code: "002315.SZ", name: "焦点科技", strength: 0.85}
+      - {ts_code: "300979.SZ", name: "华利集团", strength: 0.40}
+      - {ts_code: "002640.SZ", name: "跨境通", strength: 0.85}
+  - segment: 物流 / 跨境履约
+    companies:
+      - {ts_code: "601598.SH", name: "中国外运", strength: 0.55}
+      - {ts_code: "600233.SH", name: "圆通速递", strength: 0.40}
+      - {ts_code: "002352.SZ", name: "顺丰控股", strength: 0.45}
+
+# ──────────────────────────────────────────────────────────────
+# 6. 农业种业 / 转基因
+# ──────────────────────────────────────────────────────────────
+农业种业 / 转基因:
+  - segment: 玉米 / 粮食种子
+    companies:
+      - {ts_code: "002041.SZ", name: "登海种业", strength: 0.95}
+      - {ts_code: "000998.SZ", name: "隆平高科", strength: 0.95}
+      - {ts_code: "300087.SZ", name: "荃银高科", strength: 0.85}
+      - {ts_code: "600313.SH", name: "农发种业", strength: 0.85}
+      - {ts_code: "600371.SH", name: "万向德农", strength: 0.65}
+  - segment: 转基因育种 / 性状
+    companies:
+      - {ts_code: "002385.SZ", name: "大北农", strength: 0.85}
+      - {ts_code: "300189.SZ", name: "神农科技", strength: 0.55}
+      - {ts_code: "300138.SZ", name: "晨光生物", strength: 0.30}
+  - segment: 农化 / 饲料配套
+    companies:
+      - {ts_code: "002714.SZ", name: "牧原股份", strength: 0.40}
+      - {ts_code: "002385.SZ", name: "大北农", strength: 0.65}
+      - {ts_code: "002311.SZ", name: "海大集团", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 7. 抽水蓄能 / 大型储能
+# ──────────────────────────────────────────────────────────────
+抽水蓄能 / 大型储能:
+  - segment: 水电机组 / 涡轮
+    companies:
+      - {ts_code: "600875.SH", name: "东方电气", strength: 0.95}
+      - {ts_code: "601727.SH", name: "上海电气", strength: 0.85}
+      - {ts_code: "601669.SH", name: "中国电建", strength: 0.95}
+  - segment: 水电运营
+    companies:
+      - {ts_code: "600900.SH", name: "长江电力", strength: 0.95}
+      - {ts_code: "600025.SH", name: "华能水电", strength: 0.95}
+      - {ts_code: "600886.SH", name: "国投电力", strength: 0.85}
+      - {ts_code: "600674.SH", name: "川投能源", strength: 0.85}
+      - {ts_code: "600905.SH", name: "三峡能源", strength: 0.70}
+  - segment: 储能调度 / 电网配套
+    companies:
+      - {ts_code: "600406.SH", name: "国电南瑞", strength: 0.85}
+      - {ts_code: "601179.SH", name: "中国西电", strength: 0.65}
+      - {ts_code: "002028.SZ", name: "思源电气", strength: 0.55}
+
+# ──────────────────────────────────────────────────────────────
+# 8. 区块链 / Web3
+# ──────────────────────────────────────────────────────────────
+区块链 / Web3:
+  - segment: 区块链底层 / 联盟链
+    companies:
+      - {ts_code: "300468.SZ", name: "四方精创", strength: 0.85}
+      - {ts_code: "000555.SZ", name: "神州数码", strength: 0.85}
+      - {ts_code: "300386.SZ", name: "飞天诚信", strength: 0.85}
+      - {ts_code: "300579.SZ", name: "数字认证", strength: 0.85}
+  - segment: 应用 / 政企区块链
+    companies:
+      - {ts_code: "002117.SZ", name: "东港股份", strength: 0.85}
+      - {ts_code: "002235.SZ", name: "安妮股份", strength: 0.55}
+      - {ts_code: "600571.SH", name: "信雅达", strength: 0.65}
+      - {ts_code: "600570.SH", name: "恒生电子", strength: 0.55}
+  - segment: NFT / 数字资产
+    companies:
+      - {ts_code: "002321.SZ", name: "华英农业", strength: 0.10}
+      - {ts_code: "002354.SZ", name: "天娱数科", strength: 0.55}
+      - {ts_code: "300364.SZ", name: "中文在线", strength: 0.55}

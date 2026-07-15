@@ -1,0 +1,112 @@
+# Stage 2: Supply chain mapping
+extraction:
+  paths_enabled:
+    - financial
+    - research_llm
+    - kg_inference                 # always-on: queries existing KG
+  retry:
+    max_attempts: 3
+    initial_wait: 2.0
+    fallback_on_exhaust: true      # if a path fails 3x, degrade (continue with remaining)
+
+financial_path:
+  source: tushare                  # tushare | annual_report_pdf
+  top_n_downstream_per_industry: 8
+  min_procurement_ratio: 0.05      # 5% of cogs
+
+research_llm_path:
+  model: claude-sonnet-4-6
+  reports_per_industry: 6
+  temperature: 0.0
+  require_evidence_quote: true
+  max_companies_per_call: 12
+
+kg_inference:
+  min_existing_confidence: 0.5
+  include_seed: true
+
+entity_resolution:
+  use_llm_disambiguation: false    # only for hard cases
+  confidence_floor: 0.7
+
+cross_validation:
+  source_bonus:                    # added to max strength when source appears
+    financial_report: 0.20
+    research_report: 0.10
+    seed: 0.05
+    kg: 0.05
+  multi_source_step_bonus: 0.15    # per extra source
+
+# B4 — LLM hallucination validation. Applied AFTER cross_validate + business
+# quality enrichment, BEFORE writing to KG. Penalizes candidates that have NO
+# independent corroborating signal in PRIOR data (multi_path / kg_path /
+# main_business / tender / financial). See hallucination_validator.py.
+hallucination_validation:
+  enabled: true
+  failure_penalty: 0.4             # confidence *= this when no checks pass
+  exempt_multi_path: true          # ≥2 paths convergence skips the check
+  main_business_floor: 0.3         # main_business_match >= this counts as pass
+
+# B1 — quantitative relation_strength. Blends legacy cross_validate strength
+# with measurable topology components (exposure / exclusivity / evidence
+# quality). See strength_quantifier.py. Set blend_weight=0 to disable.
+#
+# regime_aware (post-2024H2+2026H1 ablation):
+#   - bull markets reward BREADTH → lower blend (let cross_validate diversify)
+#   - bear / range-bound / sharp-rebound → higher blend (concentrate on focused
+#     upstreams identified by quantitative components)
+quantitative_strength:
+  enabled: true
+  # Lowered from 0.5 after 5-run analysis: blend=0.5 captured big alpha in
+  # 2024 H2 sharp rebound (+2.15 Sh avg) but cost ~-0.64 Sh in 2026 H1 steady
+  # bull. blend=0.35 trades extreme alpha for cross-regime stability.
+  blend_weight: 0.35
+  regime_aware:
+    enabled: false                 # disabled — 3-anchor mapping was inverted
+    bull_blend: 0.25
+    bear_blend: 0.65
+
+auto_discovery:
+  # If a fused industry has 0 KG edges, run a bounded web ingest so Stage 2
+  # has something to extract. Disabled = silently emit 0 candidates for
+  # that industry. Bounded by industries_per_run + articles_per_industry
+  # so a hot rumor doesn't blow LLM cost budget.
+  enabled: true
+  max_industries_per_run: 3
+  max_articles_per_industry: 2
+
+kg_persistence:
+  # Persistence policy:
+  #   - snapshot_after_run=true: pipeline runs accumulate new edges into the
+  #     persisted KG (KG grows over time as more pipelines execute).
+  #   - reset_before_run=false: pipeline runs read the latest snapshot overlay.
+  #   - backup_before_snapshot=true: every snapshot rotation keeps last N
+  #     copies under data/cache/kg_snapshot.<ts>.pkl so a bad LLM extraction
+  #     cannot permanently poison the KG (restore by `cp` the timestamped one).
+  # If you want full idempotency for benchmarking, flip reset_before_run=true.
+  # NOTE: temporarily false during backtest validation to prevent future-info
+  # leakage (rebalance N writes back to KG, rebalance N+1 reads enriched edges).
+  # Set back to true for live production runs.
+  snapshot_after_run: false
+  snapshot_path: data/cache/kg_snapshot.pkl
+  reset_before_run: false
+  backup_before_snapshot: true
+  backup_keep_last: 5
+
+output:
+  # Wide top_n so Path A's SW-classification backfill has space to survive
+  # cross-validation ranking; Stage 3 then gates SW-only candidates via the
+  # Huber elasticity test (configs/stage3.yaml:sw_only_gate).
+  top_n_per_industry: 30
+  min_confidence: 0.50
+  min_strength: 0.30
+  # M1: growth_score floor (0-100). 0 disables the gate. Set 30-40 for
+  # production once business_quality data coverage stabilizes — early candidates
+  # with no Tushare data get growth_score=0 and would be filtered prematurely.
+  min_growth_score: 0.0
+  # Main-business overlap floor. Reject candidates whose own listed business
+  # only loosely overlaps the inferred upstream segment (e.g. SW-L2-only
+  # backfill from a different L3 niche, or "试产" exposure in a research
+  # report). None values pass through — kg_inference-only edges have no
+  # measurement and shouldn't be dropped on this gate alone.
+  min_main_business_match: 0.3

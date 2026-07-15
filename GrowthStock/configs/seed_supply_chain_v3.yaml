@@ -1,0 +1,172 @@
+# V3 种子扩展 — 12 个高优新主题,与 v1/v2 合并加载
+# 选择标准:近 12 个月研报频次高 + 主题独立可识别 + A 股有龙头
+# strength 语义: 1.0 主营 / 0.7 重要 / 0.4 一般 / 0.2 边缘
+
+量子计算:
+  - segment: 量子通信 / 设备
+    companies:
+      - {ts_code: "688027.SH", name: "国盾量子", strength: 0.95}
+      - {ts_code: "002281.SZ", name: "光迅科技", strength: 0.40}
+      - {ts_code: "002475.SZ", name: "立讯精密", strength: 0.20}
+  - segment: 测控与软件
+    companies:
+      - {ts_code: "688256.SH", name: "寒武纪", strength: 0.40}
+      - {ts_code: "002230.SZ", name: "科大讯飞", strength: 0.30}
+
+国产GPU / 算力芯片:
+  - segment: GPU / AI 芯片
+    companies:
+      - {ts_code: "688256.SH", name: "寒武纪", strength: 0.95}
+      - {ts_code: "688041.SH", name: "海光信息", strength: 0.90}
+      - {ts_code: "688047.SH", name: "龙芯中科", strength: 0.85}
+      - {ts_code: "300474.SZ", name: "景嘉微", strength: 0.85}
+  - segment: 服务器 / 整机
+    companies:
+      - {ts_code: "000977.SZ", name: "浪潮信息", strength: 0.85}
+      - {ts_code: "002439.SZ", name: "启明星辰", strength: 0.30}
+      - {ts_code: "002335.SZ", name: "科华数据", strength: 0.70}
+
+HBM / 先进存储:
+  - segment: 存储颗粒 / 封装
+    companies:
+      - {ts_code: "688008.SH", name: "澜起科技", strength: 0.90}
+      - {ts_code: "603893.SH", name: "瑞芯微", strength: 0.40}
+      - {ts_code: "300782.SZ", name: "卓胜微", strength: 0.30}
+  - segment: 测试设备 / 接口
+    companies:
+      - {ts_code: "688200.SH", name: "华峰测控", strength: 0.85}
+      - {ts_code: "688150.SH", name: "莱特光电", strength: 0.30}
+  - segment: 存储模组
+    companies:
+      - {ts_code: "002049.SZ", name: "紫光国微", strength: 0.65}
+      - {ts_code: "603986.SH", name: "兆易创新", strength: 0.85}
+
+折叠屏 / 柔性显示:
+  - segment: OLED 面板
+    companies:
+      - {ts_code: "000725.SZ", name: "京东方A", strength: 0.95}
+      - {ts_code: "002387.SZ", name: "维信诺", strength: 0.95}
+      - {ts_code: "000050.SZ", name: "深天马A", strength: 0.85}
+      - {ts_code: "000100.SZ", name: "TCL科技", strength: 0.80}
+  - segment: UTG 玻璃 / 铰链
+    companies:
+      - {ts_code: "300433.SZ", name: "蓝思科技", strength: 0.70}
+      - {ts_code: "688098.SH", name: "申联生物", strength: 0.20}
+      - {ts_code: "002253.SZ", name: "川大智胜", strength: 0.20}
+      - {ts_code: "688699.SH", name: "明微电子", strength: 0.40}
+  - segment: OLED 材料
+    companies:
+      - {ts_code: "688150.SH", name: "莱特光电", strength: 0.90}
+      - {ts_code: "688268.SH", name: "华特气体", strength: 0.40}
+
+XR / AR-VR 硬件:
+  - segment: 整机 / ODM
+    companies:
+      - {ts_code: "002475.SZ", name: "立讯精密", strength: 0.65}
+      - {ts_code: "002241.SZ", name: "歌尔股份", strength: 0.85}
+      - {ts_code: "300458.SZ", name: "全志科技", strength: 0.55}
+  - segment: 光学模组 / Pancake
+    companies:
+      - {ts_code: "002384.SZ", name: "东山精密", strength: 0.45}
+      - {ts_code: "603501.SH", name: "韦尔股份", strength: 0.50}
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.40}
+  - segment: 显示芯片 / SoC
+    companies:
+      - {ts_code: "002180.SZ", name: "纳思达", strength: 0.45}
+      - {ts_code: "300223.SZ", name: "北京君正", strength: 0.65}
+
+氢能 / 燃料电池:
+  - segment: 电堆 / 系统集成
+    companies:
+      - {ts_code: "688339.SH", name: "亿华通", strength: 0.95}
+      - {ts_code: "688339.SH", name: "亿华通-U", strength: 0.95}
+      - {ts_code: "300152.SZ", name: "新动力", strength: 0.60}
+  - segment: 上游材料 / 制氢
+    companies:
+      - {ts_code: "000723.SZ", name: "美锦能源", strength: 0.85}
+      - {ts_code: "600256.SH", name: "广汇能源", strength: 0.40}
+      - {ts_code: "601258.SH", name: "庞大集团", strength: 0.20}
+  - segment: 加氢 / 储运
+    companies:
+      - {ts_code: "002083.SZ", name: "孚日股份", strength: 0.30}
+      - {ts_code: "002460.SZ", name: "赣锋锂业", strength: 0.20}
+
+智能座舱:
+  - segment: 域控制器
+    companies:
+      - {ts_code: "002920.SZ", name: "德赛西威", strength: 0.95}
+      - {ts_code: "002906.SZ", name: "华阳集团", strength: 0.85}
+      - {ts_code: "002662.SZ", name: "京威股份", strength: 0.30}
+  - segment: HUD / 显示
+    companies:
+      - {ts_code: "688368.SH", name: "晶丰明源", strength: 0.40}
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.30}
+      - {ts_code: "002025.SZ", name: "航天电器", strength: 0.30}
+  - segment: 车规芯片
+    companies:
+      - {ts_code: "300223.SZ", name: "北京君正", strength: 0.65}
+      - {ts_code: "603501.SH", name: "韦尔股份", strength: 0.85}
+
+工业母机 / 数控机床:
+  - segment: 整机厂
+    companies:
+      - {ts_code: "000572.SZ", name: "海马汽车", strength: 0.20}
+      - {ts_code: "000837.SZ", name: "秦川机床", strength: 0.95}
+      - {ts_code: "300161.SZ", name: "华中数控", strength: 0.95}
+      - {ts_code: "688697.SH", name: "纽威数控", strength: 0.85}
+  - segment: 核心部件 / 数控系统
+    companies:
+      - {ts_code: "688697.SH", name: "纽威数控", strength: 0.70}
+      - {ts_code: "603667.SH", name: "五洲新春", strength: 0.55}
+      - {ts_code: "002527.SZ", name: "新时达", strength: 0.45}
+
+钒电池 / 液流电池:
+  - segment: 钒资源 / 电解液
+    companies:
+      - {ts_code: "000629.SZ", name: "攀钢钒钛", strength: 0.95}
+      - {ts_code: "000338.SZ", name: "潍柴动力", strength: 0.10}
+      - {ts_code: "603799.SH", name: "华友钴业", strength: 0.20}
+  - segment: 系统集成
+    companies:
+      - {ts_code: "601106.SH", name: "中国一重", strength: 0.30}
+      - {ts_code: "601800.SH", name: "中国交建", strength: 0.10}
+
+机器视觉:
+  - segment: 工业相机 / 镜头
+    companies:
+      - {ts_code: "688127.SH", name: "蓝特光学", strength: 0.65}
+      - {ts_code: "688181.SH", name: "八亿时空", strength: 0.30}
+      - {ts_code: "688613.SH", name: "奥精医疗", strength: 0.10}
+      - {ts_code: "688008.SH", name: "澜起科技", strength: 0.10}
+  - segment: 算法 / 系统
+    companies:
+      - {ts_code: "002415.SZ", name: "海康威视", strength: 0.95}
+      - {ts_code: "002236.SZ", name: "大华股份", strength: 0.85}
+      - {ts_code: "688616.SH", name: "西高院", strength: 0.20}
+
+eVTOL / 飞行汽车:
+  - segment: 整机 / 系统
+    companies:
+      - {ts_code: "002085.SZ", name: "万丰奥威", strength: 0.85}
+      - {ts_code: "002013.SZ", name: "中航机电", strength: 0.45}
+      - {ts_code: "002025.SZ", name: "航天电器", strength: 0.40}
+  - segment: 电机 / 动力
+    companies:
+      - {ts_code: "002850.SZ", name: "科达利", strength: 0.30}
+      - {ts_code: "002335.SZ", name: "科华数据", strength: 0.20}
+  - segment: 复合材料 / 结构件
+    companies:
+      - {ts_code: "002245.SZ", name: "蔚蓝锂芯", strength: 0.30}
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.85}
+      - {ts_code: "300699.SZ", name: "中复神鹰", strength: 0.40}
+
+PEEK / 高分子材料:
+  - segment: PEEK 树脂
+    companies:
+      - {ts_code: "688048.SH", name: "长光华芯", strength: 0.20}
+      - {ts_code: "688186.SH", name: "广大特材", strength: 0.40}
+      - {ts_code: "300849.SZ", name: "锦盛新材", strength: 0.65}
+  - segment: 改性塑料 / 上游
+    companies:
+      - {ts_code: "603822.SH", name: "嘉澳环保", strength: 0.30}
+      - {ts_code: "002340.SZ", name: "格林美", strength: 0.20}

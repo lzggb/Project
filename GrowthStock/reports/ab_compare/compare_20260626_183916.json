@@ -1,0 +1,98 @@
+{
+  "config": {
+    "start": "2024-09-01",
+    "end": "2024-12-01",
+    "freq": "monthly",
+    "industries": [
+      "光模块",
+      "储能",
+      "电池",
+      "人形机器人",
+      "半导体"
+    ]
+  },
+  "baseline": {
+    "label": "BASELINE",
+    "stats": {
+      "total_return": 0.136361772190305,
+      "benchmark_return": 0.19955632446482796,
+      "annual_return": 0.7775620482163952,
+      "annual_vol": 0.3046739887880844,
+      "sharpe": 2.4700567604731822,
+      "max_drawdown": 0.0943128783308076,
+      "information_ratio": 0.0,
+      "hit_rate": 0.25,
+      "avg_turnover": 0.36556687780118036,
+      "rebalance_count": 4
+    },
+    "elapsed": 650.8438062667847,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2024-09-01",
+        "period_return": 0.19818047250404192,
+        "turnover": 0.29999999999999993,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-10-01",
+        "period_return": -0.04355184025396042,
+        "turnover": 0.31618325017654053,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-10-31",
+        "period_return": -0.008408164688676778,
+        "turnover": 0.37902333787327597,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-11-30",
+        "period_return": 0.0,
+        "turnover": 0.4670609231549049,
+        "n_holdings": 20
+      }
+    ]
+  },
+  "optimized": {
+    "label": "OPTIMIZED",
+    "stats": {
+      "total_return": 0.13199132378163148,
+      "benchmark_return": 0.19955632446482796,
+      "annual_return": 0.7470041709028377,
+      "annual_vol": 0.30229322398831515,
+      "sharpe": 2.388423263309146,
+      "max_drawdown": 0.09948915318072767,
+      "information_ratio": 0.0,
+      "hit_rate": 0.5,
+      "avg_turnover": 0.27903982760260804,
+      "rebalance_count": 4
+    },
+    "elapsed": 639.1076889038086,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2024-09-01",
+        "period_return": 0.1835491882325384,
+        "turnover": 0.29999999999999993,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-10-01",
+        "period_return": -0.05802143693094308,
+        "turnover": 0.30038004542088803,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-10-31",
+        "period_return": 0.015349985098570995,
+        "turnover": 0.22144055897404102,
+        "n_holdings": 20
+      },
+      {
+        "rebalance_date": "2024-11-30",
+        "period_return": 0.0,
+        "turnover": 0.2943387060155031,
+        "n_holdings": 20
+      }
+    ]
+  }
+}

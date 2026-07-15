@@ -1,0 +1,37 @@
+# LLM provider routing
+defaults:
+  provider: anthropic
+  retry:
+    max_attempts: 3
+    initial_wait: 2.0
+    max_wait: 30.0
+  timeout_seconds: 60
+
+models:
+  haiku:
+    id: claude-haiku-4-5-20251001
+    max_tokens: 4096
+    cost_per_million_input: 1.0
+    cost_per_million_output: 5.0
+  sonnet:
+    id: claude-sonnet-4-6
+    max_tokens: 8192
+    cost_per_million_input: 3.0
+    cost_per_million_output: 15.0
+  opus:
+    id: claude-opus-4-7
+    max_tokens: 8192
+    cost_per_million_input: 15.0
+    cost_per_million_output: 75.0
+
+# Concurrency limits per model
+concurrency:
+  haiku: 16
+  sonnet: 8
+  opus: 4
+
+# Cache responses for identical prompts within TTL
+cache:
+  enabled: true
+  ttl_seconds: 86400
+  exclude_high_temperature: true

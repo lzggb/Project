@@ -1,0 +1,41 @@
+[
+  {
+    "rebalance_date": "2026-01-01",
+    "fwd_20d": {
+      "688037.SH": null,
+      "300256.SZ": null,
+      "002092.SZ": null,
+      "300568.SZ": null,
+      "688262.SH": null,
+      "002371.SZ": null,
+      "300919.SZ": null,
+      "301269.SZ": null,
+      "300390.SZ": null,
+      "688126.SH": null,
+      "688012.SH": null,
+      "300308.SZ": null,
+      "688200.SH": null,
+      "688256.SH": null,
+      "688617.SH": null,
+      "002747.SZ": null
+    },
+    "fwd_60d": {
+      "688037.SH": null,
+      "300568.SZ": null,
+      "688262.SH": null,
+      "002371.SZ": null,
+      "300256.SZ": null,
+      "002092.SZ": null,
+      "300919.SZ": null,
+      "301269.SZ": null,
+      "688126.SH": null,
+      "688012.SH": null,
+      "300308.SZ": null,
+      "300390.SZ": null,
+      "688200.SH": null,
+      "688256.SH": null,
+      "002747.SZ": null,
+      "688617.SH": null
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "config": {
+    "start_date": "2024-06-01",
+    "end_date": "2024-12-31",
+    "freq": "monthly",
+    "industries": [
+      "光模块",
+      "储能",
+      "电池",
+      "人形机器人",
+      "半导体"
+    ]
+  },
+  "stats": {
+    "total_return": 0.17313357354846226,
+    "benchmark_return": 0.09645467610879965,
+    "annual_return": 0.33027107573597725,
+    "sharpe": 0.8046863158855923,
+    "max_drawdown": 0.15723127024214417,
+    "information_ratio": 0.0,
+    "hit_rate": 0.625,
+    "avg_turnover": 0.4483104336117728,
+    "per_period_returns": [
+      {
+        "rebalance_date": "2024-06-01",
+        "period_return": -0.004717284438753966
+      },
+      {
+        "rebalance_date": "2024-07-01",
+        "period_return": 0.03142779978463128
+      },
+      {
+        "rebalance_date": "2024-07-31",
+        "period_return": -0.06830906578155549
+      },
+      {
+        "rebalance_date": "2024-08-30",
+        "period_return": 0.13102880781266846
+      },
+      {
+        "rebalance_date": "2024-09-29",
+        "period_return": 0.028224770612505168
+      },
+      {
+        "rebalance_date": "2024-10-29",
+        "period_return": 0.008145688524650474
+      },
+      {
+        "rebalance_date": "2024-11-28",
+        "period_return": 0.07120751708641748
+      },
+      {
+        "rebalance_date": "2024-12-28",
+        "period_return": -0.023366399144391314
+      }
+    ]
+  }
+}

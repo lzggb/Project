@@ -1,0 +1,80 @@
+{
+  "config": {
+    "start": "2026-01-01",
+    "end": "2026-05-01",
+    "freq": "monthly",
+    "industries": [
+      "光模块",
+      "储能",
+      "电池",
+      "人形机器人",
+      "半导体"
+    ]
+  },
+  "profiles": [
+    {
+      "label": "BASELINE",
+      "stats": {
+        "total_return": 0.2479718098427992,
+        "benchmark_return": 0.01898554787427953,
+        "annual_return": 1.1049803445576263,
+        "annual_vol": 0.2330433877698417,
+        "sharpe": 4.634245795422399,
+        "max_drawdown": 0.061450516705015924,
+        "information_ratio": 0.0,
+        "hit_rate": 0.6,
+        "avg_turnover": 0.3753978106732474,
+        "rebalance_count": 5
+      },
+      "elapsed": 1091.4541110992432
+    },
+    {
+      "label": "OPTIMIZED",
+      "stats": {
+        "total_return": 0.10833198057617932,
+        "benchmark_return": 0.01898554787427953,
+        "annual_return": 0.4128327253723387,
+        "annual_vol": 0.1706995670830217,
+        "sharpe": 2.2720193713888706,
+        "max_drawdown": 0.06602436597675454,
+        "information_ratio": 0.0,
+        "hit_rate": 0.6,
+        "avg_turnover": 0.3356862526103915,
+        "rebalance_count": 5
+      },
+      "elapsed": 1804.6449961662292
+    },
+    {
+      "label": "FILTERS_ONLY",
+      "stats": {
+        "total_return": 0.12967647070075317,
+        "benchmark_return": 0.01898554787427953,
+        "annual_return": 0.5063494027229873,
+        "annual_vol": 0.15828266292484805,
+        "sharpe": 3.0410746874435346,
+        "max_drawdown": 0.07532316407614778,
+        "information_ratio": 0.0,
+        "hit_rate": 0.6,
+        "avg_turnover": 0.32332506393301197,
+        "rebalance_count": 5
+      },
+      "elapsed": 937.8491189479828
+    },
+    {
+      "label": "LLM_ONLY",
+      "stats": {
+        "total_return": 0.08923602923190566,
+        "benchmark_return": 0.01898554787427953,
+        "annual_return": 0.33269237914350636,
+        "annual_vol": 0.15808598221540385,
+        "sharpe": 1.9463609162885283,
+        "max_drawdown": 0.0856693767615574,
+        "information_ratio": 0.0,
+        "hit_rate": 0.6,
+        "avg_turnover": 0.37105812774426794,
+        "rebalance_count": 5
+      },
+      "elapsed": 1213.4380142688751
+    }
+  ]
+}

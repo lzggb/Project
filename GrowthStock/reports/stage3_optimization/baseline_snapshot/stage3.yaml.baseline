@@ -1,0 +1,181 @@
+# Stage 3: Upstream Multi-Factor Scoring
+
+# Industry-aware weight profiles (decision 1B: differentiated weights)
+weight_profiles:
+  tech:
+    description: 半导体/光模块/AI/机器人 — moat 优先
+    industries:
+      - 光模块
+      - CPO / 数据中心
+      - 半导体
+      - IGBT / 功率半导体
+      - SiC / 第三代半导体
+      - 人形机器人
+      - AIoT
+      - 数字货币 / 算力
+      - 半导体封测
+      - 激光设备
+      - 智能驾驶 (扩展)
+      - 卫星互联网
+      - 5G-A / 通信
+      - 元器件 (电子上游)
+    weights:
+      exposure:       0.22
+      elasticity:     0.18
+      moat:           0.30
+      growth:         0.18
+      valuation_room: 0.12
+
+  cyclic:
+    description: 周期/上游材料 — elasticity 优先
+    industries:
+      - 稀土永磁
+      - 钠离子电池
+      - 固态电池
+      - 风电
+      - 储能
+      - 电池
+      - 化工新材料
+      - 光伏
+      - 特高压
+      - 轨道交通
+      - 低空经济
+    weights:
+      exposure:       0.28
+      elasticity:     0.30
+      moat:           0.13
+      growth:         0.17
+      valuation_room: 0.12
+
+  consumer:
+    description: 消费/医美/宠物 — moat (品牌) 强
+    industries:
+      - 医美
+      - 宠物经济
+    weights:
+      exposure:       0.18
+      elasticity:     0.13
+      moat:           0.37
+      growth:         0.22
+      valuation_room: 0.10
+
+  pharma:
+    description: 创新药 / CXO — 平衡
+    industries:
+      - 创新药 (CXO)
+      - 脑机接口
+    weights:
+      exposure:       0.22
+      elasticity:     0.18
+      moat:           0.27
+      growth:         0.22
+      valuation_room: 0.11
+
+  default:
+    description: 兜底
+    industries: []
+    weights:
+      exposure:       0.27
+      elasticity:     0.23
+      moat:           0.22
+      growth:         0.18
+      valuation_room: 0.10
+
+# Factor-level config
+factors:
+  exposure:
+    downstream_growth_clip: [-0.5, 2.0]      # clamp before z-score
+  elasticity:
+    window_quarters: 12                       # decision 3A
+    method: robust                            # decision 4B
+    min_quarters_required: 6                  # below → fallback to segment median
+  moat:
+    weights_sub:
+      hhi_rank:           0.20
+      gm_percentile:      0.25
+      rd_ratio:           0.20
+      patent_count:       0.15
+      customer_concentration: 0.20
+    optimal_customer_concentration: [0.20, 0.60]   # middle band optimal
+  growth:
+    weights_sub:
+      revenue_cagr_3y: 0.30
+      np_cagr_3y:      0.30
+      orders_to_revenue: 0.15
+      capex_growth:    0.15
+      capacity_utilization: 0.10
+  # P0.3 — ValuationRoom: how much upside is left after the market has priced
+  # in expected growth. Stage 4's valuation_safety asks "is this safe to own
+  # at current price?"; this factor asks "even if fundamentals are great, is
+  # there room for the multiple to expand?". Sub-weights sum to 1.0.
+  valuation_room:
+    weights_sub:
+      pe_percentile:    0.25      # 5y PE percentile (lower = more room)
+      pb_percentile:    0.10      # 5y PB percentile (asset-heavy plays)
+      peg:              0.20      # PE / realised growth (0.5-1.0 optimal)
+      relative_pe:      0.12      # PE vs peer median (industry crowding)
+      growth_premium:   0.13      # fundamentals vs implied growth
+      momentum_confirm: 0.20      # S3.P0.5: price action confirms low PE (no trap)
+    # S3.P0.5 — regime gating: 2024H2 backtest showed low-PE candidates
+    # systematically underperform when the broader index isn't in a bull
+    # trend. The factor's raw score gets blended toward 0.5 (no opinion)
+    # as regime_score drops.
+    regime_aware: true
+
+# Fallback for missing data (decision 5B: segment median)
+missing_data:
+  use_segment_median: true
+  min_peers_for_median: 3
+  global_fallback_score: 0.40
+
+# Multi-segment aggregation (decision 6B)
+multi_segment:
+  method: weighted_average
+  weight_by: relation_strength
+
+# LLM qualitative moat (decision 7B)
+llm_moat_augmentation:
+  enabled: true
+  model: claude-haiku-4-5-20251001
+  max_concurrent: 6
+  weight_against_quant_moat: 0.30          # qualitative_score weight when fusing
+
+# Output (decision 8C: dual ranking)
+output:
+  top_n_per_industry: 5
+  top_n_global: 20
+  min_confidence: 0.45
+  min_total_score: 30.0
+
+# SW-only candidate elasticity gate (decision 9: SW backfill quality control)
+# Candidates that came ONLY from `path_a_financial` SW backfill (no seed,
+# research_report, or KG corroboration) must clear a Huber regression gate
+# proving the company's revenue actually responds to downstream industry
+# prosperity. Without this, SW peers like "same industry but unrelated
+# product line" pollute the candidate pool.
+sw_only_gate:
+  enabled: true
+  min_r2: 0.05          # downstream prosperity must explain ≥5% of revenue variance
+  min_beta: 0.30        # revenue must respond to prosperity (β ≥ 0.30)
+
+# P1.3 — Cross-sectional normalization (industry-level percentile rank)
+# Each factor's absolute score is blended with its rank percentile within
+# the same downstream_industry: final = absolute × (1 - rank_weight) + rank × rank_weight.
+# rank_weight 0.40 means a candidate ranked top 20% in its industry gets
+# a meaningful boost even if its absolute score is modest, AND vice versa.
+cross_sectional:
+  enabled: true
+  rank_weight: 0.40
+
+# P1.2 — Dynamic factor weights via IC-driven Bayesian update
+# Disabled by default. Enable AFTER backtest has produced ≥ min_samples
+# IC records per factor (auto-persisted to data/cache/factor_ic_history.parquet).
+# When enabled, select_profile blends the static yaml weights (prior) with
+# IC-driven posterior: factors with strong recent rank IC get more weight.
+dynamic_weights:
+  enabled: false
+  min_samples: 3
+  lookback_periods: 6
+  horizon_days: 90
+  prior_weight: 0.65          # baseline yaml owns 65% influence
+  ic_scale: 4.0

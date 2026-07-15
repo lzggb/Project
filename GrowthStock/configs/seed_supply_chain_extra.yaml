@@ -1,0 +1,228 @@
+# 扩展产业链种子 — 20 个新行业,与 seed_supply_chain.yaml 合并加载。
+# 同样人工整理,strength 语义同前。
+
+储能:
+  - segment: 储能电池 (Pack)
+    companies:
+      - {ts_code: "300750.SZ", name: "宁德时代", strength: 0.85}
+      - {ts_code: "002074.SZ", name: "国轩高科", strength: 0.85}
+      - {ts_code: "300014.SZ", name: "亿纬锂能", strength: 0.85}
+      - {ts_code: "300438.SZ", name: "鹏辉能源", strength: 0.95}
+  - segment: PCS / 储能变流器
+    companies:
+      - {ts_code: "300693.SZ", name: "盛弘股份", strength: 0.95}
+      - {ts_code: "300118.SZ", name: "东方日升", strength: 0.45}
+      - {ts_code: "300256.SZ", name: "星星科技", strength: 0.55}
+  - segment: 储能温控
+    companies:
+      - {ts_code: "688617.SH", name: "惠泰医疗", strength: 0.20}
+      - {ts_code: "688303.SH", name: "大全能源", strength: 0.30}
+
+风电:
+  - segment: 海上风电整机
+    companies:
+      - {ts_code: "002202.SZ", name: "金风科技", strength: 0.95}
+      - {ts_code: "601985.SH", name: "中国核电", strength: 0.20}
+      - {ts_code: "688349.SH", name: "三一重能", strength: 0.85}
+  - segment: 风电塔筒 / 桩基
+    companies:
+      - {ts_code: "002487.SZ", name: "大金重工", strength: 0.95}
+      - {ts_code: "601969.SH", name: "海南矿业", strength: 0.20}
+      - {ts_code: "300129.SZ", name: "泰胜风能", strength: 0.85}
+  - segment: 风电叶片
+    companies:
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.55}
+      - {ts_code: "002080.SZ", name: "中材科技", strength: 0.85}
+
+PCB:
+  - segment: 高频高速 PCB
+    companies:
+      - {ts_code: "002463.SZ", name: "沪电股份", strength: 0.95}
+      - {ts_code: "600183.SH", name: "生益科技", strength: 0.90}
+      - {ts_code: "002938.SZ", name: "鹏鼎控股", strength: 0.85}
+  - segment: 覆铜板 (CCL)
+    companies:
+      - {ts_code: "600183.SH", name: "生益科技", strength: 0.95}
+      - {ts_code: "300476.SZ", name: "胜宏科技", strength: 0.80}
+
+IGBT / 功率半导体:
+  - segment: IGBT 模块
+    companies:
+      - {ts_code: "603290.SH", name: "斯达半导", strength: 0.95}
+      - {ts_code: "688981.SH", name: "中芯国际", strength: 0.30}
+      - {ts_code: "002129.SZ", name: "TCL中环", strength: 0.20}
+      - {ts_code: "688200.SH", name: "华峰测控", strength: 0.30}
+  - segment: 功率器件
+    companies:
+      - {ts_code: "300223.SZ", name: "北京君正", strength: 0.55}
+      - {ts_code: "002129.SZ", name: "TCL中环", strength: 0.20}
+
+SiC / 第三代半导体:
+  - segment: SiC 衬底
+    companies:
+      - {ts_code: "688234.SH", name: "天岳先进", strength: 0.95}
+      - {ts_code: "688548.SH", name: "广钢气体", strength: 0.30}
+  - segment: SiC 器件
+    companies:
+      - {ts_code: "603290.SH", name: "斯达半导", strength: 0.65}
+      - {ts_code: "688728.SH", name: "格科微", strength: 0.30}
+
+人形机器人:
+  - segment: 关节模组
+    companies:
+      - {ts_code: "300124.SZ", name: "汇川技术", strength: 0.75}
+      - {ts_code: "002747.SZ", name: "埃斯顿", strength: 0.70}
+      - {ts_code: "300258.SZ", name: "精锻科技", strength: 0.65}
+  - segment: 灵巧手
+    companies:
+      - {ts_code: "300100.SZ", name: "双林股份", strength: 0.55}
+      - {ts_code: "002747.SZ", name: "埃斯顿", strength: 0.45}
+  - segment: 视觉/AI 芯片
+    companies:
+      - {ts_code: "688256.SH", name: "寒武纪", strength: 0.55}
+      - {ts_code: "300474.SZ", name: "景嘉微", strength: 0.50}
+
+卫星互联网:
+  - segment: 卫星制造
+    companies:
+      - {ts_code: "600118.SH", name: "中国卫星", strength: 0.95}
+      - {ts_code: "600677.SH", name: "航天通信", strength: 0.85}
+  - segment: 地面接收 / 终端
+    companies:
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.55}
+      - {ts_code: "300353.SZ", name: "东土科技", strength: 0.50}
+
+激光设备:
+  - segment: 激光器
+    companies:
+      - {ts_code: "300776.SZ", name: "帝尔激光", strength: 0.95}
+      - {ts_code: "300747.SZ", name: "锐科激光", strength: 0.95}
+      - {ts_code: "300666.SZ", name: "江丰电子", strength: 0.30}
+  - segment: 激光加工设备
+    companies:
+      - {ts_code: "002008.SZ", name: "大族激光", strength: 0.95}
+      - {ts_code: "300083.SZ", name: "劲拓股份", strength: 0.65}
+
+3D 打印:
+  - segment: 金属粉末
+    companies:
+      - {ts_code: "300666.SZ", name: "江丰电子", strength: 0.45}
+      - {ts_code: "688662.SH", name: "富信科技", strength: 0.40}
+  - segment: 3D打印设备
+    companies:
+      - {ts_code: "688559.SH", name: "海目星", strength: 0.55}
+      - {ts_code: "688385.SH", name: "复旦微电", strength: 0.20}
+
+半导体封测:
+  - segment: 封装测试
+    companies:
+      - {ts_code: "002185.SZ", name: "华天科技", strength: 0.95}
+      - {ts_code: "600584.SH", name: "长电科技", strength: 0.95}
+      - {ts_code: "002156.SZ", name: "通富微电", strength: 0.95}
+  - segment: 封装材料
+    companies:
+      - {ts_code: "300666.SZ", name: "江丰电子", strength: 0.85}
+
+稀土永磁:
+  - segment: 钕铁硼磁材
+    companies:
+      - {ts_code: "300748.SZ", name: "金力永磁", strength: 0.95}
+      - {ts_code: "002056.SZ", name: "横店东磁", strength: 0.95}
+      - {ts_code: "300224.SZ", name: "正海磁材", strength: 0.95}
+      - {ts_code: "600259.SH", name: "广晟有色", strength: 0.55}
+  - segment: 稀土冶炼
+    companies:
+      - {ts_code: "600111.SH", name: "北方稀土", strength: 0.95}
+      - {ts_code: "000758.SZ", name: "中色股份", strength: 0.40}
+
+传感器:
+  - segment: MEMS 传感器
+    companies:
+      - {ts_code: "300666.SZ", name: "江丰电子", strength: 0.40}
+      - {ts_code: "002138.SZ", name: "顺络电子", strength: 0.55}
+      - {ts_code: "688208.SH", name: "道通科技", strength: 0.55}
+  - segment: 压力 / 温湿度传感器
+    companies:
+      - {ts_code: "300666.SZ", name: "江丰电子", strength: 0.20}
+      - {ts_code: "002138.SZ", name: "顺络电子", strength: 0.40}
+
+AIoT:
+  - segment: AIoT SoC
+    companies:
+      - {ts_code: "300223.SZ", name: "北京君正", strength: 0.85}
+      - {ts_code: "688521.SH", name: "芯原股份", strength: 0.65}
+      - {ts_code: "688049.SH", name: "炬芯科技", strength: 0.95}
+  - segment: AIoT 模组
+    companies:
+      - {ts_code: "002766.SZ", name: "移为通信", strength: 0.85}
+      - {ts_code: "300687.SZ", name: "光库科技", strength: 0.35}
+
+化工新材料:
+  - segment: 锂电材料
+    companies:
+      - {ts_code: "002326.SZ", name: "永太科技", strength: 0.75}
+      - {ts_code: "300390.SZ", name: "天华超净", strength: 0.65}
+  - segment: 半导体特气
+    companies:
+      - {ts_code: "688548.SH", name: "广钢气体", strength: 0.95}
+      - {ts_code: "688023.SH", name: "安恒信息", strength: 0.15}
+      - {ts_code: "688403.SH", name: "汇成股份", strength: 0.45}
+
+医美:
+  - segment: 玻尿酸 / 注射类
+    companies:
+      - {ts_code: "300896.SZ", name: "爱美客", strength: 0.95}
+      - {ts_code: "688366.SH", name: "昊海生科", strength: 0.85}
+      - {ts_code: "300963.SZ", name: "中红医疗", strength: 0.20}
+  - segment: 重组胶原蛋白
+    companies:
+      - {ts_code: "688046.SH", name: "美迪西", strength: 0.20}
+      - {ts_code: "688366.SH", name: "昊海生科", strength: 0.55}
+
+宠物经济:
+  - segment: 宠物食品
+    companies:
+      - {ts_code: "002891.SZ", name: "中宠股份", strength: 0.95}
+      - {ts_code: "300673.SZ", name: "佩蒂股份", strength: 0.95}
+      - {ts_code: "002715.SZ", name: "中飞股份", strength: 0.20}
+  - segment: 宠物医疗
+    companies:
+      - {ts_code: "300915.SZ", name: "瑞普生物", strength: 0.85}
+      - {ts_code: "600195.SH", name: "中牧股份", strength: 0.55}
+
+智能驾驶 (扩展):
+  - segment: 4D 毫米波雷达
+    companies:
+      - {ts_code: "688049.SH", name: "炬芯科技", strength: 0.40}
+      - {ts_code: "300353.SZ", name: "东土科技", strength: 0.40}
+  - segment: 域控制器
+    companies:
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.45}
+      - {ts_code: "300124.SZ", name: "汇川技术", strength: 0.55}
+
+数字货币 / 算力:
+  - segment: 服务器 / 高性能计算
+    companies:
+      - {ts_code: "000977.SZ", name: "浪潮信息", strength: 0.95}
+      - {ts_code: "603019.SH", name: "中科曙光", strength: 0.95}
+      - {ts_code: "000938.SZ", name: "紫光股份", strength: 0.85}
+
+钠离子电池:
+  - segment: 钠电正极
+    companies:
+      - {ts_code: "600884.SH", name: "杉杉股份", strength: 0.40}
+      - {ts_code: "300919.SZ", name: "中伟股份", strength: 0.45}
+  - segment: 钠电整电池
+    companies:
+      - {ts_code: "300438.SZ", name: "鹏辉能源", strength: 0.55}
+      - {ts_code: "002074.SZ", name: "国轩高科", strength: 0.40}
+
+固态电池:
+  - segment: 固态电解质
+    companies:
+      - {ts_code: "002326.SZ", name: "永太科技", strength: 0.35}
+      - {ts_code: "300919.SZ", name: "中伟股份", strength: 0.30}
+  - segment: 干法电极
+    companies:
+      - {ts_code: "300438.SZ", name: "鹏辉能源", strength: 0.45}
+      - {ts_code: "300014.SZ", name: "亿纬锂能", strength: 0.50}

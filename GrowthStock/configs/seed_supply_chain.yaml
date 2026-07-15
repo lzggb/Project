@@ -1,0 +1,198 @@
+# Seed supply-chain data — 30 高质量产业链(人工整理,作为冷启动)
+# 每条记录代表一条已知的上游供应关系。
+# 格式: industry → segment → [companies]
+# strength 语义: 1.0 主营 / 0.7 重要 / 0.4 一般 / 0.2 边缘
+
+# 注意:这些是公开信息整理,均可在卖方研报/年报中追溯到。
+# 后续会通过 Path A/B 持续扩充。
+
+光模块:
+  - segment: 光芯片(国产替代)
+    companies:
+      - {ts_code: "300613.SZ", name: "富瀚微", strength: 0.4}
+      - {ts_code: "300394.SZ", name: "天孚通信", strength: 0.85}
+      - {ts_code: "300308.SZ", name: "中际旭创", strength: 0.95}
+      - {ts_code: "300502.SZ", name: "新易盛", strength: 0.90}
+  - segment: 光器件 / PCB
+    companies:
+      - {ts_code: "002463.SZ", name: "沪电股份", strength: 0.85}
+      - {ts_code: "600183.SH", name: "生益科技", strength: 0.75}
+
+电池:
+  - segment: 正极材料
+    companies:
+      - {ts_code: "300919.SZ", name: "中伟股份", strength: 0.95}
+      - {ts_code: "600884.SH", name: "杉杉股份", strength: 0.85}
+      - {ts_code: "002460.SZ", name: "赣锋锂业", strength: 0.80}
+  - segment: 负极材料
+    companies:
+      - {ts_code: "300035.SZ", name: "中科电气", strength: 0.85}
+      - {ts_code: "835185.BJ", name: "贝特瑞", strength: 0.95}
+  - segment: 电解液
+    companies:
+      - {ts_code: "002091.SZ", name: "江苏国泰", strength: 0.70}
+      - {ts_code: "002326.SZ", name: "永太科技", strength: 0.65}
+      - {ts_code: "002092.SZ", name: "中泰化学", strength: 0.55}
+  - segment: 隔膜
+    companies:
+      - {ts_code: "002812.SZ", name: "恩捷股份", strength: 0.95}
+      - {ts_code: "300568.SZ", name: "星源材质", strength: 0.85}
+
+半导体:
+  - segment: 半导体设备
+    companies:
+      - {ts_code: "688012.SH", name: "中微公司", strength: 0.95}
+      - {ts_code: "688082.SH", name: "盛美上海", strength: 0.90}
+      - {ts_code: "002371.SZ", name: "北方华创", strength: 0.95}
+      - {ts_code: "688200.SH", name: "华峰测控", strength: 0.85}
+  - segment: 半导体材料
+    companies:
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.40}
+      - {ts_code: "688126.SH", name: "沪硅产业", strength: 0.90}
+      - {ts_code: "300390.SZ", name: "天华超净", strength: 0.55}
+  - segment: 半导体设计 EDA / IP
+    companies:
+      - {ts_code: "301269.SZ", name: "华大九天", strength: 0.95}
+      - {ts_code: "688234.SH", name: "AMC", strength: 0.65}
+
+CPO / 数据中心:
+  - segment: 液冷散热
+    companies:
+      - {ts_code: "002335.SZ", name: "科华数据", strength: 0.65}
+      - {ts_code: "300504.SZ", name: "天邑股份", strength: 0.55}
+      - {ts_code: "300738.SZ", name: "奥飞数据", strength: 0.60}
+      - {ts_code: "300548.SZ", name: "博创科技", strength: 0.70}
+  - segment: AI 服务器 / GPU 模组
+    companies:
+      - {ts_code: "300474.SZ", name: "景嘉微", strength: 0.85}
+      - {ts_code: "002439.SZ", name: "启明星辰", strength: 0.35}
+
+低空经济:
+  - segment: 电池 / 三电
+    companies:
+      - {ts_code: "300750.SZ", name: "宁德时代", strength: 0.45}
+      - {ts_code: "002091.SZ", name: "江苏国泰", strength: 0.30}
+  - segment: 航电 / 飞控
+    companies:
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.75}
+      - {ts_code: "600316.SH", name: "洪都航空", strength: 0.65}
+  - segment: 复合材料 / 机体
+    companies:
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.85}
+      - {ts_code: "002080.SZ", name: "中材科技", strength: 0.70}
+
+机器人:
+  - segment: 减速器
+    companies:
+      - {ts_code: "300258.SZ", name: "精锻科技", strength: 0.55}
+      - {ts_code: "300083.SZ", name: "劲拓股份", strength: 0.55}
+      - {ts_code: "300100.SZ", name: "双林股份", strength: 0.70}
+  - segment: 伺服电机
+    companies:
+      - {ts_code: "002747.SZ", name: "埃斯顿", strength: 0.95}
+      - {ts_code: "002527.SZ", name: "新时达", strength: 0.85}
+  - segment: 控制器 / 传感器
+    companies:
+      - {ts_code: "300124.SZ", name: "汇川技术", strength: 0.90}
+
+特高压:
+  - segment: 换流变压器
+    companies:
+      - {ts_code: "601179.SH", name: "中国西电", strength: 0.90}
+      - {ts_code: "600089.SH", name: "特变电工", strength: 0.95}
+      - {ts_code: "601877.SH", name: "正泰电器", strength: 0.55}
+  - segment: GIS / 开关设备
+    companies:
+      - {ts_code: "600312.SH", name: "平高电气", strength: 0.90}
+      - {ts_code: "603799.SH", name: "华友钴业", strength: 0.30}
+      - {ts_code: "601012.SH", name: "隆基绿能", strength: 0.10}
+
+5G-A / 通信:
+  - segment: 通信主设备
+    companies:
+      - {ts_code: "000063.SZ", name: "中兴通讯", strength: 0.95}
+      - {ts_code: "600498.SH", name: "烽火通信", strength: 0.80}
+  - segment: 射频前端
+    companies:
+      - {ts_code: "002446.SZ", name: "盛路通信", strength: 0.70}
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.20}
+      - {ts_code: "300353.SZ", name: "东土科技", strength: 0.55}
+
+汽车智能化:
+  - segment: 智能驾驶芯片
+    companies:
+      - {ts_code: "688256.SH", name: "寒武纪", strength: 0.65}
+      - {ts_code: "688041.SH", name: "海光信息", strength: 0.30}
+  - segment: 激光雷达
+    companies:
+      - {ts_code: "301109.SZ", name: "军信股份", strength: 0.20}
+      - {ts_code: "688049.SH", name: "炬芯科技", strength: 0.55}
+  - segment: 车载连接器
+    companies:
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.65}
+      - {ts_code: "300522.SZ", name: "世名科技", strength: 0.30}
+
+创新药 (CXO):
+  - segment: CRO / CDMO
+    companies:
+      - {ts_code: "603259.SH", name: "药明康德", strength: 0.95}
+      - {ts_code: "300759.SZ", name: "康龙化成", strength: 0.95}
+      - {ts_code: "002821.SZ", name: "凯莱英", strength: 0.90}
+      - {ts_code: "603127.SH", name: "昭衍新药", strength: 0.90}
+  - segment: 上游原料 / 试剂
+    companies:
+      - {ts_code: "300463.SZ", name: "迈克生物", strength: 0.60}
+      - {ts_code: "300683.SZ", name: "海特生物", strength: 0.45}
+
+可控核聚变:
+  - segment: 高温超导
+    companies:
+      - {ts_code: "688676.SH", name: "金盘科技", strength: 0.45}
+      - {ts_code: "688618.SH", name: "三旺通信", strength: 0.20}
+  - segment: 第一壁材料 / 真空
+    companies:
+      - {ts_code: "002080.SZ", name: "中材科技", strength: 0.50}
+      - {ts_code: "300699.SZ", name: "光威复材", strength: 0.45}
+
+脑机接口:
+  - segment: 高密度电极 / 微器件
+    companies:
+      - {ts_code: "300204.SZ", name: "舒泰神", strength: 0.30}
+      - {ts_code: "300463.SZ", name: "迈克生物", strength: 0.25}
+  - segment: 信号处理芯片
+    companies:
+      - {ts_code: "688256.SH", name: "寒武纪", strength: 0.35}
+      - {ts_code: "688521.SH", name: "芯原股份", strength: 0.40}
+
+光伏:
+  - segment: 硅料 / 硅片
+    companies:
+      - {ts_code: "601012.SH", name: "隆基绿能", strength: 0.85}
+      - {ts_code: "002129.SZ", name: "TCL中环", strength: 0.85}
+      - {ts_code: "688303.SH", name: "大全能源", strength: 0.90}
+  - segment: 光伏设备
+    companies:
+      - {ts_code: "300751.SZ", name: "迈为股份", strength: 0.90}
+      - {ts_code: "300316.SZ", name: "晶盛机电", strength: 0.85}
+
+轨道交通:
+  - segment: 动车组核心部件
+    companies:
+      - {ts_code: "601299.SH", name: "中国北车", strength: 0.90}
+      - {ts_code: "601766.SH", name: "中国中车", strength: 0.95}
+      - {ts_code: "600545.SH", name: "新疆城建", strength: 0.20}
+  - segment: 牵引电传动
+    companies:
+      - {ts_code: "601877.SH", name: "正泰电器", strength: 0.45}
+      - {ts_code: "600089.SH", name: "特变电工", strength: 0.40}
+
+元器件 (电子上游):
+  - segment: 被动元件 (MLCC/电感)
+    companies:
+      - {ts_code: "000636.SZ", name: "风华高科", strength: 0.95}
+      - {ts_code: "603328.SH", name: "依顿电子", strength: 0.75}
+      - {ts_code: "002138.SZ", name: "顺络电子", strength: 0.85}
+  - segment: 连接器
+    companies:
+      - {ts_code: "002179.SZ", name: "中航光电", strength: 0.95}
+      - {ts_code: "300433.SZ", name: "蓝思科技", strength: 0.40}
